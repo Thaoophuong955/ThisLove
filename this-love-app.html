@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>This Love — Những điều mình yêu</title>
+<meta name="description" content="This Love · bộ sưu tập những điều tốt đẹp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#3d2b26; --ink-soft:#6b514a; --muted:#94776c;
+    --cream:#f7efe4; --paper:#fffaf2; --edge:#f0e2d3;
+    --rose:#b8574a; --rose-soft:#d98f7e; --terra:#c97b5a;
+    --gold:#c1912f; --gold-2:#dcb45c;
+    --sage:#6f8f74; --sprout:#a67fb0;
+    --shadow:0 18px 40px -24px rgba(61,43,38,.5);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--cream);
+    background-image:radial-gradient(circle at 15% 0%, #fdf3e6 0, transparent 55%),
+                     radial-gradient(circle at 100% 100%, #f2ddd2 0, transparent 50%);
+    color:var(--ink);font-family:'Be Vietnam Pro',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px 72px}
+
+  /* cover */
+  .cover{position:relative;margin:26px 0 0;padding:34px 30px 30px;border-radius:20px;
+    background:linear-gradient(155deg,#c9705c 0%,#a8453f 55%,#7d3141 100%);color:#fdf3e6;
+    box-shadow:var(--shadow);overflow:hidden}
+  .cover::before{content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;
+    background-image:radial-gradient(circle at 82% 12%,#f5d99b 0,transparent 34%),
+                     radial-gradient(circle at 8% 92%,#f0b49b 0,transparent 40%)}
+  .cover .eyebrow{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:#f0cf9a;font-weight:500;margin:0 0 6px;position:relative}
+  .cover h1{font-family:'Fraunces',serif;font-weight:500;font-optical-sizing:auto;
+    font-size:clamp(2.1rem,7vw,3rem);line-height:1.02;margin:0;letter-spacing:-.01em;position:relative}
+  .cover h1 em{font-style:italic;color:#f5d99b}
+  .cover .tag{margin:12px 0 0;max-width:46ch;color:#f7e4d7;font-size:.98rem;position:relative}
+  .cover .meter{display:flex;gap:24px;flex-wrap:wrap;margin-top:20px;position:relative}
+  .cover .meter div{display:flex;flex-direction:column;gap:1px}
+  .cover .meter b{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:500;line-height:1}
+  .cover .meter span{font-size:.72rem;letter-spacing:.06em;color:#eccdb8;text-transform:uppercase}
+
+  /* tabs */
+  .tabs{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;
+    padding:12px 4px;margin:8px -4px 6px;
+    background:linear-gradient(var(--cream),var(--cream) 68%,transparent);scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;border:1px solid transparent;background:transparent;font-family:inherit;
+    font-size:.92rem;font-weight:500;color:var(--ink-soft);padding:8px 15px;border-radius:999px;
+    cursor:pointer;white-space:nowrap;transition:.18s}
+  .tab:hover{background:#f4e6da}
+  .tab[aria-selected="true"]{background:var(--rose);color:#fff6ec;box-shadow:var(--shadow)}
+
+  .panel{display:none;animation:rise .4s ease both}
+  .panel.on{display:block}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .lede{font-family:'Fraunces',serif;font-size:1.02rem;font-style:italic;color:var(--ink-soft);margin:6px 2px 20px;max-width:60ch}
+
+  .card{background:var(--paper);border:1px solid var(--edge);border-radius:16px;padding:20px;margin-bottom:16px;
+    box-shadow:0 10px 26px -22px rgba(61,43,38,.5)}
+  .card h3{margin:0 0 3px;font-family:'Fraunces',serif;font-weight:500;font-size:1.18rem}
+  .card .sub{margin:0 0 14px;color:var(--muted);font-size:.86rem}
+  .section-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 2px 12px}
+  .section-h h2{font-family:'Fraunces',serif;font-weight:500;font-size:1.35rem;margin:0}
+  .section-h .count{font-size:.8rem;color:var(--muted)}
+
+  label.fl{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--terra);font-weight:600;margin:14px 0 5px}
+  select,input[type=text],textarea{width:100%;font-family:inherit;font-size:1rem;color:var(--ink);
+    background:#fffdf8;border:1px solid var(--edge);border-radius:12px;padding:9px 12px}
+  textarea{background:repeating-linear-gradient(transparent,transparent 31px,#f0e2d3 31px,#f0e2d3 32px);
+    background-color:#fffdf8;line-height:32px;padding:8px 12px;resize:vertical;overflow:hidden}
+  select:focus,input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+  select{cursor:pointer}
+  .row-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .btn{background:var(--rose);color:#fff6ec;border:none;border-radius:999px;font-family:inherit;font-weight:500;
+    font-size:.92rem;padding:9px 20px;cursor:pointer;transition:.16s;box-shadow:var(--shadow)}
+  .btn:hover{background:#a2483c}
+  .btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+  .ghost-btn{background:none;border:1px solid #e0cdbc;border-radius:999px;color:var(--ink-soft);
+    font-family:inherit;font-size:.8rem;padding:5px 12px;cursor:pointer;transition:.15s}
+  .ghost-btn:hover{border-color:var(--rose);color:var(--rose)}
+
+  /* photos */
+  .photo-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .thumbs{display:flex;gap:8px;flex-wrap:wrap}
+  .pthumb{position:relative;width:64px;height:64px;border-radius:10px;overflow:hidden;border:2px solid var(--edge)}
+  .pthumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .pthumb button{position:absolute;top:2px;right:2px;width:18px;height:18px;border:none;border-radius:50%;
+    background:rgba(61,43,38,.75);color:#fff;font-size:.65rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+  .gallery{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .gallery img{width:92px;height:92px;object-fit:cover;border-radius:9px;border:2px solid var(--edge);cursor:pointer;transition:.15s}
+  .gallery img:hover{transform:scale(1.03)}
+  .gallery img.big{width:100%;height:auto;max-height:70vh;object-fit:contain;background:#2a1d1a;border-color:#2a1d1a}
+
+  /* collections grid */
+  .col-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .col-card{background:var(--paper);border:1px solid var(--edge);border-radius:16px;padding:18px;cursor:pointer;
+    transition:.16s;box-shadow:0 8px 22px -22px rgba(61,43,38,.5);position:relative}
+  .col-card:hover{transform:translateY(-3px);border-color:var(--rose-soft)}
+  .col-card .cc-top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .ring{flex:0 0 auto;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+    background:conic-gradient(var(--gold) calc(var(--p,0)*1%),#eee0cf 0)}
+  .ring i{width:42px;height:42px;border-radius:50%;background:var(--paper);display:grid;place-items:center;
+    font-size:1.25rem;font-style:normal}
+  .col-card .cc-name{font-family:'Fraunces',serif;font-weight:600;font-size:1.02rem;line-height:1.25}
+  .col-card .cc-num{font-size:.8rem;color:var(--muted);margin-top:2px}
+  .col-card .cc-last{font-size:.85rem;color:var(--ink-soft);font-style:italic;font-family:'Fraunces',serif;
+    margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .col-card .cc-del{position:absolute;top:8px;right:10px;background:none;border:none;color:#d8c3b2;
+    cursor:pointer;font-size:.95rem;padding:2px 5px;border-radius:6px}
+  .col-card .cc-del:hover{color:var(--rose);background:#f7e7df}
+  .col-card.add{border-style:dashed;display:grid;place-items:center;text-align:center;color:var(--muted);min-height:110px}
+  .col-card.add span{font-size:1.6rem;display:block}
+
+  /* gem list */
+  .gem{position:relative;background:var(--paper);border:1px solid var(--edge);border-left:3px solid var(--gold);
+    border-radius:12px;padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:.15s}
+  .gem:hover{border-color:var(--rose-soft);border-left-color:var(--gold)}
+  .gem .g-num{font-size:.72rem;letter-spacing:.06em;color:var(--muted);font-weight:600}
+  .gem .g-text{font-family:'Fraunces',serif;font-size:1.06rem;line-height:1.5;margin:2px 0 0}
+  .gem .g-meta{font-size:.74rem;color:var(--muted);margin-top:5px;display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+  .gem .g-body{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--edge)}
+  .gem.open .g-body{display:block}
+  .gem .g-story{white-space:pre-wrap;font-size:.95rem;color:var(--ink-soft)}
+  .gem .g-tools{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}
+
+  /* light / reader */
+  .lightcard{background:linear-gradient(160deg,#c9705c 0%,#9c4340 60%,#6f2f42 100%);color:#fdf3e6;
+    border-radius:20px;padding:28px 26px;box-shadow:var(--shadow);margin-bottom:14px;position:relative;overflow:hidden}
+  .lightcard::before{content:"";position:absolute;inset:0;opacity:.18;pointer-events:none;
+    background-image:radial-gradient(circle at 88% 8%,#f5d99b 0,transparent 32%)}
+  .lightcard .lc-from{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:#f0cf9a;position:relative}
+  .lightcard .lc-text{font-family:'Fraunces',serif;font-size:1.35rem;line-height:1.45;margin:8px 0 0;position:relative}
+  .lightcard .lc-story{margin:10px 0 0;color:#f5e0d2;font-size:.95rem;white-space:pre-wrap;position:relative}
+  .lightcard .gallery img{border-color:rgba(255,255,255,.3)}
+
+  /* letters */
+  .letter{position:relative;background:var(--paper);border:1px solid var(--edge);border-radius:14px;
+    padding:18px 20px;margin-bottom:12px;box-shadow:0 8px 22px -22px rgba(61,43,38,.5)}
+  .letter .l-kind{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--terra);font-weight:600}
+  .letter h4{font-family:'Fraunces',serif;font-weight:500;font-size:1.2rem;margin:3px 0 2px}
+  .letter .l-date{font-size:.76rem;color:var(--muted)}
+  .letter .l-body{margin:10px 0 0;white-space:pre-wrap;font-family:'Fraunces',serif;font-size:1.02rem;line-height:1.75;
+    display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+  .letter.open .l-body{-webkit-line-clamp:unset;display:block}
+  .letter .l-more{background:none;border:none;color:var(--rose);font-family:inherit;font-size:.84rem;
+    cursor:pointer;padding:6px 0 0;font-weight:500}
+  .letter .del{position:absolute;top:12px;right:12px;background:none;border:none;color:#d8c3b2;cursor:pointer;
+    font-size:1rem;padding:2px 5px;border-radius:6px}
+  .letter .del:hover{color:var(--rose);background:#f7e7df}
+
+  .empty{color:var(--muted);font-style:italic;font-family:'Fraunces',serif;text-align:center;padding:24px 12px}
+  .note{background:#f6ece2;border-left:3px solid var(--terra);border-radius:0 12px 12px 0;padding:16px 18px;
+    margin:0 2px 18px;font-size:.92rem;color:var(--ink-soft)}
+  .note b{color:var(--ink);font-family:'Fraunces',serif;font-weight:600}
+
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:28px;flex-wrap:wrap}
+  .foot small{color:var(--muted);font-size:.78rem}
+  .danger{background:none;border:1px solid #e2b9ad;color:var(--rose);border-radius:999px;font-family:inherit;
+    font-size:.78rem;padding:6px 14px;cursor:pointer}
+  .danger:hover{background:var(--rose);color:#fff;border-color:var(--rose)}
+  .save-flag{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(30px);
+    background:var(--ink);color:#fdf3e6;padding:8px 18px;border-radius:999px;font-size:.82rem;
+    box-shadow:var(--shadow);opacity:0;transition:.3s;pointer-events:none;z-index:50}
+  .save-flag.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .modal{position:fixed;inset:0;z-index:60;background:rgba(61,43,38,.45);display:grid;place-items:center;padding:18px}
+  .modal[hidden]{display:none}
+  .modal-box{background:var(--paper);border-radius:16px;padding:20px;max-width:520px;width:100%;box-shadow:var(--shadow)}
+  .modal-box h3{margin:0 0 4px;font-family:'Fraunces',serif;font-weight:500;font-size:1.15rem}
+  .modal-box .sub{color:var(--muted);font-size:.85rem;margin:0 0 10px}
+  .modal-box textarea{margin-top:8px;font-size:.78rem;line-height:1.5;max-height:180px;overflow:auto;background:#fffdf8}
+  .hidden{display:none!important}
+
+  @media (max-width:560px){
+    .cover{padding:26px 20px 24px}
+    .card{padding:16px}
+    .col-grid{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="cover">
+    <p class="eyebrow">Bộ sưu tập những điều tốt đẹp</p>
+    <h1>This&nbsp;<em>Love</em></h1>
+    <p class="tag">Nơi mình giữ những điều mình yêu — về công việc, về chính mình, về những người mình thương, và cả những điều mình đang gieo cho tương lai. Mỗi ngày một chút, không vội.</p>
+    <div class="meter">
+      <div><b id="m-gems">0</b><span>Viên ngọc</span></div>
+      <div><b id="m-cols">0</b><span>Bộ sưu tập</span></div>
+      <div><b id="m-stories">0</b><span>Câu chuyện</span></div>
+      <div><b id="m-photos">0</b><span>Ảnh kỷ niệm</span></div>
+      <div><b id="m-letters">0</b><span>Lá thư</span></div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true"  data-tab="write">Viết hôm nay</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="cols">Bộ sưu tập</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="light">Ánh sáng ✨</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="letters">Thư ✉️</button>
+  </nav>
+
+  <main>
+    <!-- WRITE -->
+    <section class="panel on" id="write" role="tabpanel">
+      <p class="lede">Mỗi ngày thêm một viên ngọc. Không cần viết cho đủ, không cần viết mỗi ngày — chỉ viết khi mình thật sự cảm thấy, dù chỉ một tia nhỏ.</p>
+
+      <div class="card">
+        <div id="prompt-box" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px">
+          <span style="background:#f6ece2;border:1px dashed #ddc3ae;color:#8a6752;border-radius:999px;padding:5px 13px;font-size:.84rem" id="prompt-text">…</span>
+          <button class="ghost-btn" id="prompt-shuffle">Gợi ý khác ↺</button>
+        </div>
+
+        <label class="fl" for="g-col">Thêm vào bộ sưu tập</label>
+        <select id="g-col"></select>
+
+        <label class="fl" for="g-text">Điều mình yêu</label>
+        <input type="text" id="g-text" placeholder="Ví dụ: Mình thích cảm giác khi một ý tưởng cuối cùng cũng chạy được…">
+
+        <label class="fl" for="g-story">Câu chuyện kèm theo <span style="text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted)">— không bắt buộc, nhưng đây mới là phần quý nhất</span></label>
+        <textarea id="g-story" rows="3" placeholder="Kể lại một lần cụ thể… vì sao điều này quan trọng với mình… nó khiến mình cảm thấy thế nào."></textarea>
+
+        <div class="photo-row" id="g-photos"></div>
+        <div class="row-actions">
+          <button class="btn" id="g-save" disabled>Thêm vào bộ sưu tập</button>
+        </div>
+      </div>
+
+      <div class="note">
+        <b>Một lời nhắc nhỏ.</b> Nơi này chỉ giữ ánh sáng — nhưng đừng vì thế mà chối bỏ những ngày khó.
+        Ngày buồn, hãy để nó được xử lý ở nơi của nó trước (This Life, hoặc với một người mình tin).
+        Rồi khi lòng đã lắng, quay lại đây viết. Còn hôm nào chông chênh mà chưa viết được — cứ sang tab
+        <b>Ánh sáng ✨</b> và chỉ đọc thôi. Bộ sưu tập này tồn tại là để dành cho những ngày như thế.
+      </div>
+    </section>
+
+    <!-- COLLECTIONS -->
+    <section class="panel" id="cols" role="tabpanel">
+      <div id="col-list-view">
+        <p class="lede">Mỗi bộ sưu tập là một khía cạnh của cuộc sống mình đang vun. Không deadline, không nhắc nhở — vòng tròn đầy dần theo nhịp của riêng mình.</p>
+        <div class="col-grid" id="col-grid"></div>
+      </div>
+
+      <div id="col-detail-view" class="hidden">
+        <button class="ghost-btn" id="col-back" style="margin-bottom:14px">← Tất cả bộ sưu tập</button>
+        <div class="card" id="col-head"></div>
+        <div id="gem-list"></div>
+      </div>
+    </section>
+
+    <!-- LIGHT -->
+    <section class="panel" id="light" role="tabpanel">
+      <p class="lede">Bốc ngẫu nhiên vài viên ngọc từ bộ sưu tập của mình. Buổi sáng để mở ngày, buổi tối chông chênh để nhớ ra mình đang có gì.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 2px 16px">
+        <button class="btn" id="light-shuffle">✨ Mở ngọc ngẫu nhiên</button>
+      </div>
+      <div id="light-cards"></div>
+    </section>
+
+    <!-- LETTERS -->
+    <section class="panel" id="letters" role="tabpanel">
+      <p class="lede">Những trang dài hơn: một lá thư cảm ơn chính mình, kể lại một chuyến đi, hay ghi lại một trải nghiệm mình muốn giữ trọn vẹn.</p>
+      <div class="card">
+        <label class="fl" for="l-kind">Đây là</label>
+        <select id="l-kind">
+          <option value="Thư cảm ơn chính mình">💌 Thư cảm ơn chính mình</option>
+          <option value="Kể lại một chuyến đi">🧳 Kể lại một chuyến đi</option>
+          <option value="Kể lại một trải nghiệm">🌤️ Kể lại một trải nghiệm</option>
+          <option value="Thư gửi một người">💗 Thư gửi một người</option>
+          <option value="Trang tự do">📝 Trang tự do</option>
+        </select>
+        <label class="fl" for="l-title">Tiêu đề</label>
+        <input type="text" id="l-title" placeholder="Ví dụ: Cảm ơn mình vì đã không bỏ cuộc mùa hè năm nay">
+        <label class="fl" for="l-body">Nội dung</label>
+        <textarea id="l-body" rows="6" placeholder="Viết thoải mái, dài bao nhiêu cũng được…"></textarea>
+        <div class="photo-row" id="l-photos"></div>
+        <div class="row-actions">
+          <button class="btn" id="l-save" disabled>Lưu lá thư</button>
+        </div>
+      </div>
+      <div class="section-h"><h2>Những trang đã viết</h2><span class="count" id="l-count"></span></div>
+      <div id="letter-list"></div>
+    </section>
+  </main>
+
+  <div class="foot">
+    <small>Mọi thứ được lưu tự động ngay trên thiết bị này.</small>
+    <div style="display:flex;gap:8px">
+      <button class="ghost-btn" id="export">⬇ Tải bản sao lưu</button>
+      <button class="danger" id="wipe">Xóa toàn bộ</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="col-modal" hidden>
+  <div class="modal-box">
+    <h3>Bộ sưu tập mới</h3>
+    <p class="sub">Đặt tên cho một khía cạnh cuộc sống mình muốn vun đắp.</p>
+    <label class="fl" for="nc-name">Tên bộ sưu tập</label>
+    <input type="text" id="nc-name" placeholder="Ví dụ: 100 điều mình thích về Hà Nội">
+    <label class="fl" for="nc-icon">Biểu tượng</label>
+    <input type="text" id="nc-icon" maxlength="4" placeholder="💗" style="width:90px">
+    <label class="fl" for="nc-target">Mục tiêu (số viên ngọc)</label>
+    <input type="text" id="nc-target" placeholder="100" style="width:120px" inputmode="numeric">
+    <div class="row-actions">
+      <button class="ghost-btn" id="nc-cancel">Hủy</button>
+      <button class="btn" id="nc-save">Tạo bộ sưu tập</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="backup-modal" hidden>
+  <div class="modal-box">
+    <h3>Bản sao lưu This Love</h3>
+    <p class="sub">Bấm "Sao chép", rồi dán vào Ghi chú hoặc email cho chính mình để cất giữ.</p>
+    <label class="sub" style="display:flex;gap:7px;align-items:center;cursor:pointer">
+      <input type="checkbox" id="backup-photos"> Kèm cả ảnh (bản sao sẽ nặng hơn nhiều)
+    </label>
+    <textarea id="backup-text" rows="6" readonly></textarea>
+    <div class="row-actions">
+      <button class="ghost-btn" id="backup-close">Đóng</button>
+      <button class="btn" id="backup-copy">Sao chép</button>
+    </div>
+  </div>
+</div>
+
+<div class="save-flag" id="saveflag">Đã lưu ✓</div>
+<script>
+// ---- Storage adapter: dùng bộ nhớ Claude nếu có, không thì IndexedDB của trình duyệt ----
+if(!window.storage){
+  (function(){
+    const DB="this-love-db";
+    function openDB(){return new Promise((res,rej)=>{
+      const q=indexedDB.open(DB,1);
+      q.onupgradeneeded=()=>{q.result.createObjectStore("kv");};
+      q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error);});}
+    function req(r){return new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+    async function store(mode){const db=await openDB();return db.transaction("kv",mode).objectStore("kv");}
+    window.storage={
+      async get(key){const v=await req((await store("readonly")).get(key));return v===undefined?null:{key,value:v};},
+      async set(key,value){await req((await store("readwrite")).put(value,key));return {key,value};},
+      async delete(key){await req((await store("readwrite")).delete(key));return {key,deleted:true};},
+      async list(prefix){const keys=await req((await store("readonly")).getAllKeys());
+        return {keys:(keys||[]).map(String).filter(k=>!prefix||k.startsWith(prefix))};}
+    };
+  })();
+}
+</script>
+<script>
+(function(){
+  "use strict";
+  const KEY="this-love-v1";
+  const $=(s,r=document)=>r.querySelector(s);
+  const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+  const DEFAULT_COLS=[
+    {id:"work", icon:"💼", name:"100 điều mình thích về công việc của mình", target:100},
+    {id:"self", icon:"✨", name:"100 điểm tốt của mình", target:100},
+    {id:"love", icon:"💗", name:"100 điều mình trân trọng trong tình yêu", target:100},
+    {id:"life", icon:"🌤️", name:"100 khoảnh khắc đẹp của đời mình", target:100}
+  ];
+  const PROMPTS={
+    work:["Một lần mình giải quyết được điều tưởng như bế tắc.",
+      "Một kỹ năng mình có mà 3 năm trước mình chưa có.",
+      "Một người đồng nghiệp khiến ngày làm việc dễ thở hơn.",
+      "Một khoảnh khắc mình thấy công việc của mình có ý nghĩa với ai đó.",
+      "Điều mình thích ở cách mình làm việc, không phải ở kết quả."],
+    self:["Một điều mình làm tốt mà mình hay coi là hiển nhiên.",
+      "Một lần mình tử tế với người khác mà không ai biết.",
+      "Một điều mình đã vượt qua và giờ nhìn lại thấy mình bản lĩnh.",
+      "Một thói quen nhỏ của mình mà mình thấy dễ thương.",
+      "Điều bạn bè hay khen mình mà mình hay gạt đi."],
+    love:["Cách mình được yêu thương trong những ngày bình thường.",
+      "Một điều mình mang lại được cho người ấy.",
+      "Một buổi tối bên nhau mà mình yêu.",
+      "Một giá trị cả hai cùng giữ.",
+      "Điều khiến mình thấy bình yên khi ở cạnh nhau."],
+    life:["Một buổi chiều mình nhớ mãi dù chẳng có gì đặc biệt.",
+      "Một món ăn gắn với một người.",
+      "Một nơi mình từng đứng và thấy lòng rất yên.",
+      "Một câu ai đó nói với mình mà mình còn giữ đến giờ.",
+      "Một lần mình cười đến chảy nước mắt."],
+    _default:["Một điều nhỏ hôm nay khiến mình thấy ấm.",
+      "Một điều mình biết ơn nhưng chưa từng viết ra.",
+      "Một điều mình mong sẽ đến, và vì sao nó quan trọng."]
+  };
+
+  const todayKey=()=>new Date().toISOString().slice(0,10);
+  const fmtShort=iso=>{const d=new Date(iso+"T00:00:00");return `${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`;};
+  const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+  function seed(){return {createdAt:todayKey(), cols:DEFAULT_COLS.slice(), gems:[], letters:[]};}
+  let state=seed();
+  let curCol=null, promptIdx=0;
+  const gDraft={photos:[]};
+  const lDraft={photos:[]};
+
+  async function load(){
+    try{const r=await window.storage.get(KEY);if(r&&r.value)state=Object.assign(seed(),JSON.parse(r.value));}
+    catch(e){}
+  }
+  let saveTimer=null;
+  function scheduleSave(){
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(async()=>{
+      try{await window.storage.set(KEY,JSON.stringify(state));flag("Đã lưu ✓");}catch(e){console.error(e);}
+    },420);
+  }
+  let flagTimer=null;
+  function flag(msg){const f=$("#saveflag");f.textContent=msg;f.classList.add("show");
+    clearTimeout(flagTimer);flagTimer=setTimeout(()=>f.classList.remove("show"),1300);}
+
+  function escHtml(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function escAttr(s){return (s||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");}
+
+  // ---------- photos ----------
+  function compressImage(file){
+    return new Promise((res,rej)=>{
+      const reader=new FileReader();
+      reader.onerror=()=>rej(new Error("read"));
+      reader.onload=()=>{
+        const img=new Image();
+        img.onload=()=>{try{
+          const max=900;let w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;
+          if(!w||!h)return rej(new Error("decode"));
+          if(w>=h&&w>max){h=Math.round(h*max/w);w=max}else if(h>w&&h>max){w=Math.round(w*max/h);h=max}
+          const c=document.createElement("canvas");c.width=w;c.height=h;
+          c.getContext("2d").drawImage(img,0,0,w,h);
+          res(c.toDataURL("image/jpeg",0.72));
+        }catch(err){rej(err);}};
+        img.onerror=()=>rej(new Error("decode"));
+        img.src=reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  async function getPhotos(key){
+    try{const r=await window.storage.get(key);return r&&r.value?JSON.parse(r.value):[];}catch(e){return[];}
+  }
+  async function setPhotos(key,arr){
+    try{if(arr.length)await window.storage.set(key,JSON.stringify(arr));else await window.storage.delete(key);}catch(e){}
+  }
+  // draft photo picker (in-memory until saved)
+  function mountDraftPhotos(container,draft,max,label,onChange){
+    container.innerHTML="";
+    const btn=document.createElement("button");btn.className="ghost-btn";btn.type="button";
+    btn.textContent="📷 "+label;
+    const input=document.createElement("input");input.type="file";input.accept="image/*";input.multiple=true;input.hidden=true;
+    const thumbs=document.createElement("div");thumbs.className="thumbs";
+    container.append(btn,input,thumbs);
+    function paint(){
+      thumbs.innerHTML="";
+      draft.photos.forEach((src,i)=>{
+        const d=document.createElement("div");d.className="pthumb";
+        const im=document.createElement("img");im.src=src;d.appendChild(im);
+        const b=document.createElement("button");b.textContent="✕";b.type="button";
+        b.addEventListener("click",()=>{draft.photos.splice(i,1);paint();onChange&&onChange();});
+        d.appendChild(b);thumbs.appendChild(d);
+      });
+      btn.disabled=draft.photos.length>=max;btn.style.opacity=draft.photos.length>=max?".45":"";
+    }
+    btn.addEventListener("click",()=>input.click());
+    input.addEventListener("change",async e=>{
+      const files=[...e.target.files].slice(0,max-draft.photos.length);
+      let failed=0;
+      for(const f of files){try{draft.photos.push(await compressImage(f));}catch(err){failed++;}}
+      e.target.value="";
+      if(failed)alert("Có "+failed+" ảnh không đọc được định dạng. Thử ảnh khác nhé.");
+      paint();onChange&&onChange();
+    });
+    paint();
+    return paint;
+  }
+  async function paintGallery(container,key){
+    const arr=await getPhotos(key);
+    arr.forEach(src=>{
+      const im=document.createElement("img");im.src=src;im.loading="lazy";im.alt="Ảnh kèm theo";
+      im.addEventListener("click",e=>{e.stopPropagation();im.classList.toggle("big");});
+      container.appendChild(im);
+    });
+  }
+  // add photos to an existing gem/letter
+  function attachMorePhotos(key,max,onDone){
+    const input=document.createElement("input");input.type="file";input.accept="image/*";input.multiple=true;
+    input.addEventListener("change",async e=>{
+      const cur=await getPhotos(key);
+      const files=[...e.target.files].slice(0,max-cur.length);
+      for(const f of files){try{cur.push(await compressImage(f));}catch(err){}}
+      await setPhotos(key,cur);
+      onDone(cur.length);
+    });
+    input.click();
+  }
+
+  // ---------- meters ----------
+  function meters(){
+    $("#m-gems").textContent=state.gems.length;
+    $("#m-cols").textContent=state.cols.length;
+    $("#m-stories").textContent=state.gems.filter(g=>g.story&&g.story.trim()).length;
+    $("#m-photos").textContent=state.gems.reduce((n,g)=>n+(g.photoCount||0),0)
+      +state.letters.reduce((n,l)=>n+(l.photoCount||0),0);
+    $("#m-letters").textContent=state.letters.length;
+  }
+
+  // ---------- write tab ----------
+  function colOptions(){
+    const sel=$("#g-col");
+    const prev=sel.value;
+    sel.innerHTML=state.cols.map(c=>`<option value="${c.id}">${escHtml(c.icon+" "+c.name)}</option>`).join("");
+    if(prev&&state.cols.some(c=>c.id===prev))sel.value=prev;
+  }
+  function promptList(){
+    const cid=$("#g-col").value;
+    return PROMPTS[cid]||PROMPTS._default;
+  }
+  function renderPrompt(){
+    const list=promptList();
+    $("#prompt-text").textContent=list[promptIdx%list.length];
+  }
+  $("#prompt-shuffle").addEventListener("click",()=>{promptIdx++;renderPrompt();});
+  $("#g-col").addEventListener("change",()=>{promptIdx=0;renderPrompt();});
+  $("#g-text").addEventListener("input",refreshGemBtn);
+  $("#g-story").addEventListener("input",refreshGemBtn);
+  function refreshGemBtn(){$("#g-save").disabled=!$("#g-text").value.trim();}
+  let repaintGemPhotos=null;
+  $("#g-save").addEventListener("click",async()=>{
+    const text=$("#g-text").value.trim();if(!text)return;
+    const id=uid();
+    const colId=$("#g-col").value;
+    state.gems.push({id,colId,text,story:$("#g-story").value.trim(),
+      date:todayKey(),photoCount:gDraft.photos.length});
+    if(gDraft.photos.length)await setPhotos("lv-photos:"+id,gDraft.photos);
+    const col=state.cols.find(c=>c.id===colId);
+    const n=state.gems.filter(g=>g.colId===colId).length;
+    $("#g-text").value="";$("#g-story").value="";
+    gDraft.photos=[];
+    repaintGemPhotos&&repaintGemPhotos();
+    refreshGemBtn();promptIdx++;renderPrompt();
+    renderCols();renderGems();meters();scheduleSave();
+    flag("✨ Viên ngọc thứ "+n+(col?" · "+col.icon:"")+" đã vào bộ sưu tập");
+    $("#g-story").style.height="auto";
+  });
+
+  // ---------- collections ----------
+  function gemsOf(cid){return state.gems.filter(g=>g.colId===cid);}
+  function renderCols(){
+    const grid=$("#col-grid");grid.innerHTML="";
+    state.cols.forEach(c=>{
+      const gs=gemsOf(c.id);
+      const pct=c.target?Math.min(100,Math.round(gs.length/c.target*100)):0;
+      const last=gs.length?gs[gs.length-1].text:"";
+      const d=document.createElement("div");d.className="col-card";d.dataset.cid=c.id;
+      d.innerHTML=`<button class="cc-del" data-del="${c.id}" title="Xóa bộ sưu tập">✕</button>
+        <div class="cc-top">
+          <div class="ring" style="--p:${pct}"><i>${escHtml(c.icon)}</i></div>
+          <div><div class="cc-name">${escHtml(c.name)}</div>
+            <div class="cc-num">${gs.length}${c.target?" / "+c.target:""} viên ngọc</div></div>
+        </div>
+        ${last?`<div class="cc-last">“${escHtml(last)}”</div>`:`<div class="cc-last">Chưa có viên nào — bắt đầu từ một điều nhỏ thôi.</div>`}`;
+      grid.appendChild(d);
+    });
+    const add=document.createElement("div");add.className="col-card add";add.id="col-add";
+    add.innerHTML=`<div><span>＋</span>Tạo bộ sưu tập mới</div>`;
+    grid.appendChild(add);
+  }
+  $("#col-grid").addEventListener("click",e=>{
+    if(e.target.closest("#col-add")){openColModal();return;}
+    const del=e.target.closest("[data-del]");
+    if(del){
+      const c=state.cols.find(x=>x.id===del.dataset.del);
+      const n=gemsOf(del.dataset.del).length;
+      if(!confirm("Xóa bộ sưu tập “"+c.name+"”"+(n?" và "+n+" viên ngọc bên trong":"")+"? Không thể hoàn tác."))return;
+      gemsOf(del.dataset.del).forEach(g=>{window.storage.delete("lv-photos:"+g.id).catch(()=>{});});
+      state.gems=state.gems.filter(g=>g.colId!==del.dataset.del);
+      state.cols=state.cols.filter(x=>x.id!==del.dataset.del);
+      renderCols();colOptions();meters();scheduleSave();
+      return;
+    }
+    const card=e.target.closest(".col-card[data-cid]");
+    if(card){curCol=card.dataset.cid;showColDetail();}
+  });
+  function showColDetail(){
+    $("#col-list-view").classList.add("hidden");
+    $("#col-detail-view").classList.remove("hidden");
+    renderGems();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  $("#col-back").addEventListener("click",()=>{
+    curCol=null;
+    $("#col-detail-view").classList.add("hidden");
+    $("#col-list-view").classList.remove("hidden");
+    renderCols();
+  });
+
+  function renderGems(){
+    if(!curCol)return;
+    const col=state.cols.find(c=>c.id===curCol);
+    if(!col){curCol=null;return;}
+    const all=gemsOf(curCol);
+    const pct=col.target?Math.min(100,Math.round(all.length/col.target*100)):0;
+    const withStory=all.filter(g=>g.story&&g.story.trim()).length;
+    $("#col-head").innerHTML=`<div class="cc-top" style="display:flex;align-items:center;gap:14px">
+        <div class="ring" style="--p:${pct}"><i>${escHtml(col.icon)}</i></div>
+        <div><h3 style="margin:0">${escHtml(col.name)}</h3>
+        <p class="sub" style="margin:2px 0 0">${all.length}${col.target?" / "+col.target:""} viên ngọc${withStory?" · 📖 "+withStory+" có câu chuyện":""}</p></div>
+      </div>`;
+    const list=$("#gem-list");list.innerHTML="";
+    const gems=all.slice().reverse();
+    if(!gems.length){
+      list.innerHTML='<p class="empty">Bộ sưu tập đang chờ viên ngọc đầu tiên ✨</p>';
+      return;
+    }
+    gems.forEach(g=>{
+      const idx=all.indexOf(g)+1;
+      const el=document.createElement("div");el.className="gem";el.dataset.gid=g.id;
+      el.innerHTML=`<div class="g-num">#${idx}</div>
+        <p class="g-text">${escHtml(g.text)}</p>
+        <div class="g-meta">
+          <span>${fmtShort(g.date)}</span>
+          ${g.story?"<span>📖 có câu chuyện</span>":""}
+          ${g.photoCount?"<span>📷 "+g.photoCount+"</span>":""}
+        </div>
+        <div class="g-body">
+          ${g.story?`<div class="g-story">${escHtml(g.story)}</div>`:'<div class="g-story" style="color:var(--muted);font-style:italic">Chưa có câu chuyện kèm theo.</div>'}
+          <div class="gallery" data-gal="${g.id}"></div>
+          <div class="g-tools">
+            <button class="ghost-btn" data-act="story" data-gid="${g.id}">✍️ Viết / sửa câu chuyện</button>
+            <button class="ghost-btn" data-act="photo" data-gid="${g.id}">📷 Thêm ảnh</button>
+            <button class="ghost-btn" data-act="del" data-gid="${g.id}">🗑️ Xóa</button>
+          </div>
+        </div>`;
+      list.appendChild(el);
+    });
+  }
+  $("#gem-list").addEventListener("click",async e=>{
+    const tool=e.target.closest("[data-act]");
+    if(tool){
+      e.stopPropagation();
+      const g=state.gems.find(x=>x.id===tool.dataset.gid);if(!g)return;
+      const act=tool.dataset.act;
+      if(act==="del"){
+        if(!confirm("Xóa viên ngọc này?"))return;
+        state.gems=state.gems.filter(x=>x.id!==g.id);
+        try{await window.storage.delete("lv-photos:"+g.id);}catch(err){}
+        renderGems();renderCols();meters();scheduleSave();
+      }else if(act==="story"){
+        const v=prompt("Câu chuyện kèm theo viên ngọc này:",g.story||"");
+        if(v!==null){g.story=v.trim();renderGems();scheduleSave();}
+      }else if(act==="photo"){
+        attachMorePhotos("lv-photos:"+g.id,5,n=>{g.photoCount=n;renderGems();scheduleSave();});
+      }
+      return;
+    }
+    const gem=e.target.closest(".gem");
+    if(gem&&!e.target.closest(".gallery")){
+      const wasOpen=gem.classList.contains("open");
+      gem.classList.toggle("open");
+      if(!wasOpen){
+        const gal=gem.querySelector("[data-gal]");
+        if(gal&&!gal.dataset.loaded){gal.dataset.loaded="1";paintGallery(gal,"lv-photos:"+gal.dataset.gal);}
+      }
+    }
+  });
+
+  // new collection modal
+  function openColModal(){
+    $("#nc-name").value="";$("#nc-icon").value="";$("#nc-target").value="100";
+    $("#col-modal").hidden=false;$("#nc-name").focus();
+  }
+  $("#nc-cancel").addEventListener("click",()=>{$("#col-modal").hidden=true;});
+  $("#col-modal").addEventListener("click",e=>{if(e.target.id==="col-modal")$("#col-modal").hidden=true;});
+  $("#nc-save").addEventListener("click",()=>{
+    const name=$("#nc-name").value.trim();if(!name){$("#nc-name").focus();return;}
+    const t=parseInt($("#nc-target").value,10);
+    state.cols.push({id:uid(),name,icon:$("#nc-icon").value.trim()||"💫",target:isNaN(t)||t<1?0:t});
+    $("#col-modal").hidden=true;
+    renderCols();colOptions();meters();scheduleSave();
+  });
+
+  // ---------- light ----------
+  function renderLight(){
+    const pool=state.gems.slice();
+    const box=$("#light-cards");box.innerHTML="";
+    if(!pool.length){
+      box.innerHTML='<p class="empty">Chưa có viên ngọc nào để mở. Sang tab “Viết hôm nay” gieo viên đầu tiên nhé ✨</p>';
+      return;
+    }
+    const picked=[];const copy=pool.slice();
+    while(picked.length<Math.min(3,pool.length)){
+      picked.push(copy.splice(Math.floor(Math.random()*copy.length),1)[0]);
+    }
+    picked.forEach(g=>{
+      const col=state.cols.find(c=>c.id===g.colId);
+      const el=document.createElement("div");el.className="lightcard";
+      el.innerHTML=`<div class="lc-from">${escHtml((col?col.icon+" "+col.name:"Bộ sưu tập"))} · ${fmtShort(g.date)}</div>
+        <p class="lc-text">${escHtml(g.text)}</p>
+        ${g.story?`<p class="lc-story">${escHtml(g.story)}</p>`:""}
+        <div class="gallery" data-gal="${g.id}"></div>`;
+      box.appendChild(el);
+      if(g.photoCount)paintGallery(el.querySelector("[data-gal]"),"lv-photos:"+g.id);
+    });
+  }
+  $("#light-shuffle").addEventListener("click",()=>renderLight());
+
+  // ---------- letters ----------
+  let repaintLetterPhotos=null;
+  function refreshLetterBtn(){
+    $("#l-save").disabled=!($("#l-title").value.trim()||$("#l-body").value.trim());
+  }
+  $("#l-title").addEventListener("input",refreshLetterBtn);
+  $("#l-body").addEventListener("input",refreshLetterBtn);
+  $("#l-save").addEventListener("click",async()=>{
+    const title=$("#l-title").value.trim(), body=$("#l-body").value.trim();
+    if(!title&&!body)return;
+    const id=uid();
+    state.letters.push({id,kind:$("#l-kind").value,title:title||"(Không tiêu đề)",body,
+      date:todayKey(),photoCount:lDraft.photos.length});
+    if(lDraft.photos.length)await setPhotos("lv-letter:"+id,lDraft.photos);
+    $("#l-title").value="";$("#l-body").value="";$("#l-body").style.height="auto";
+    lDraft.photos=[];repaintLetterPhotos&&repaintLetterPhotos();
+    refreshLetterBtn();renderLetters();meters();scheduleSave();
+    flag("💌 Đã lưu vào những trang đã viết");
+  });
+  function renderLetters(){
+    const list=$("#letter-list");
+    const ls=state.letters.slice().reverse();
+    $("#l-count").textContent=ls.length?ls.length+" trang":"";
+    if(!ls.length){
+      list.innerHTML='<p class="empty">Chưa có trang nào. Thử bắt đầu bằng một lá thư cảm ơn chính mình 💌</p>';
+      return;
+    }
+    list.innerHTML="";
+    ls.forEach(l=>{
+      const el=document.createElement("div");el.className="letter";el.dataset.lid=l.id;
+      el.innerHTML=`<button class="del" data-ldel="${l.id}" title="Xóa">✕</button>
+        <div class="l-kind">${escHtml(l.kind)}</div>
+        <h4>${escHtml(l.title)}</h4>
+        <div class="l-date">${fmtShort(l.date)}${l.photoCount?" · 📷 "+l.photoCount:""}</div>
+        <div class="l-body">${escHtml(l.body)}</div>
+        <button class="l-more">Đọc tiếp ↓</button>
+        <div class="gallery" data-gal="${l.id}"></div>`;
+      list.appendChild(el);
+      if(l.photoCount)paintGallery(el.querySelector("[data-gal]"),"lv-letter:"+l.id);
+    });
+  }
+  $("#letter-list").addEventListener("click",async e=>{
+    const del=e.target.closest("[data-ldel]");
+    if(del){
+      if(!confirm("Xóa trang này?"))return;
+      const id=del.dataset.ldel;
+      state.letters=state.letters.filter(x=>x.id!==id);
+      try{await window.storage.delete("lv-letter:"+id);}catch(err){}
+      renderLetters();meters();scheduleSave();
+      return;
+    }
+    const more=e.target.closest(".l-more");
+    if(more){
+      const el=more.closest(".letter");
+      el.classList.toggle("open");
+      more.textContent=el.classList.contains("open")?"Thu gọn ↑":"Đọc tiếp ↓";
+    }
+  });
+
+  // ---------- auto-grow textareas ----------
+  document.addEventListener("input",e=>{
+    if(e.target.tagName==="TEXTAREA"&&e.target.id!=="backup-text"){
+      e.target.style.height="auto";
+      e.target.style.height=(e.target.scrollHeight+2)+"px";
+    }
+  });
+
+  // ---------- tabs ----------
+  $$(".tab").forEach(t=>t.addEventListener("click",()=>{
+    $$(".tab").forEach(x=>x.setAttribute("aria-selected","false"));
+    t.setAttribute("aria-selected","true");
+    $$(".panel").forEach(p=>p.classList.remove("on"));
+    $("#"+t.dataset.tab).classList.add("on");
+    if(t.dataset.tab==="light")renderLight();
+    if(t.dataset.tab==="cols"&&!curCol)renderCols();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }));
+
+  // ---------- backup ----------
+  async function buildBackup(withPhotos){
+    const b={app:"This Love",exportedAt:new Date().toISOString(),data:state};
+    if(withPhotos){
+      b.photos={};
+      for(const g of state.gems){if(g.photoCount){const a=await getPhotos("lv-photos:"+g.id);if(a.length)b.photos["lv-photos:"+g.id]=a;}}
+      for(const l of state.letters){if(l.photoCount){const a=await getPhotos("lv-letter:"+l.id);if(a.length)b.photos["lv-letter:"+l.id]=a;}}
+    }
+    return JSON.stringify(b);
+  }
+  async function fillBackup(){
+    $("#backup-text").value="Đang chuẩn bị…";
+    $("#backup-text").value=await buildBackup($("#backup-photos").checked);
+  }
+  $("#export").addEventListener("click",async()=>{
+    $("#backup-modal").hidden=false;$("#backup-copy").textContent="Sao chép";await fillBackup();
+  });
+  $("#backup-photos").addEventListener("change",fillBackup);
+  $("#backup-close").addEventListener("click",()=>{$("#backup-modal").hidden=true;});
+  $("#backup-modal").addEventListener("click",e=>{if(e.target.id==="backup-modal")$("#backup-modal").hidden=true;});
+  $("#backup-copy").addEventListener("click",async()=>{
+    const txt=$("#backup-text").value;let ok=false;
+    try{await navigator.clipboard.writeText(txt);ok=true;}
+    catch(e){try{$("#backup-text").select();ok=document.execCommand("copy");}catch(e2){}}
+    $("#backup-copy").textContent=ok?"Đã sao chép ✓":"Bôi đen ô trên rồi copy thủ công nhé";
+  });
+
+  // ---------- wipe ----------
+  $("#wipe").addEventListener("click",async()=>{
+    if(!confirm("Xóa toàn bộ bộ sưu tập và các trang đã viết? Không thể hoàn tác."))return;
+    try{
+      const r=await window.storage.list();
+      if(r&&r.keys)for(const k of r.keys){if(/^lv-(photos|letter):/.test(k)){try{await window.storage.delete(k);}catch(e){}}}
+    }catch(e){}
+    state=seed();
+    try{await window.storage.set(KEY,JSON.stringify(state));}catch(e){}
+    curCol=null;
+    $("#col-detail-view").classList.add("hidden");
+    $("#col-list-view").classList.remove("hidden");
+    renderAll();
+  });
+
+  function renderAll(){
+    meters();colOptions();renderPrompt();renderCols();renderLetters();
+    if(curCol)renderGems();
+  }
+
+  (async()=>{
+    await load();
+    repaintGemPhotos=mountDraftPhotos($("#g-photos"),gDraft,5,"Thêm ảnh minh họa (tối đa 5)",null);
+    repaintLetterPhotos=mountDraftPhotos($("#l-photos"),lDraft,5,"Thêm ảnh cho trang này (tối đa 5)",null);
+    renderAll();
+  })();
+})();
+</script>
+</body>
+</html>
