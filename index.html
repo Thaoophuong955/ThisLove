@@ -66,7 +66,10 @@
   .mapbox{position:relative;border-radius:22px;overflow:hidden;margin-bottom:10px;box-shadow:var(--shadow);
     background:linear-gradient(#bfe3f2,#dff0f3)}
   .map-scroll{overflow:auto;max-height:76vh;-webkit-overflow-scrolling:touch}
-  .map-scroll svg{display:block;width:1060px;height:auto}
+  .map-scroll svg{display:block;width:100%;height:auto}
+  .map-scroll.zoom{overflow:auto}
+  .map-scroll.zoom svg{width:1060px}
+  .map-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 2px 10px}
   .map-hint{text-align:center;font-size:.8rem;color:var(--muted);margin:0 2px 14px;font-style:italic}
   .map-hud{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;
     align-items:flex-start;gap:12px;pointer-events:none;flex-wrap:wrap}
@@ -83,6 +86,10 @@
   .node:hover .node-disc{filter:brightness(1.22)}
   .node-label{font-family:'Be Vietnam Pro',sans-serif;font-size:13px;font-weight:600;fill:#3d3326;text-anchor:middle}
   .node-count{font-family:'Be Vietnam Pro',sans-serif;font-size:11px;fill:#6b6152;text-anchor:middle}
+  .mob .node-label{font-size:21px}
+  .mob .node-count{font-size:17px}
+  .mob .core-name{font-size:30px}
+  .mob .core-sub{font-size:16px}
   .core-name{font-family:'Fraunces',serif;font-size:19px;font-weight:600;fill:#4a2f18;text-anchor:middle}
   .core-sub{font-family:'Be Vietnam Pro',sans-serif;font-size:10px;fill:#7a5a2e;text-anchor:middle;letter-spacing:1.5px}
 
@@ -288,7 +295,10 @@
           </div>
           <div class="map-scroll" id="map-svg"></div>
         </div>
-        <p class="map-hint">Kéo để đi quanh thế giới · chạm vào một nơi để bước vào</p>
+        <div class="map-tools">
+          <button class="ghost-btn" id="map-zoom">🔍 Phóng to để nhìn rõ</button>
+        </div>
+        <p class="map-hint" id="map-hint">Chạm vào một nơi để bước vào</p>
         <div class="map-legend">
           <span><i style="background:#c98a3d"></i>Nhà đã dựng — mình đã viết</span>
           <span><i style="background:#cbb994"></i>Đất trống — đang chờ mình xây</span>
@@ -826,6 +836,11 @@ if(!window.storage){
   const PLOTS=[[0.47,0.28],[0.19,0.37],[0.76,0.33],[0.90,0.53],[0.09,0.58],[0.31,0.73],
     [0.67,0.71],[0.50,0.87],[0.86,0.81],[0.13,0.84],[0.74,0.47],[0.25,0.49],
     [0.94,0.68],[0.05,0.72],[0.40,0.95],[0.81,0.19]];
+  // điện thoại: bản đồ dọc, các vùng so le hai bên con đường
+  const PLOTS_M=[[0.30,0.055],[0.71,0.125],[0.26,0.205],[0.72,0.275],[0.30,0.355],[0.70,0.425],
+    [0.28,0.605],[0.72,0.672],[0.29,0.742],[0.71,0.810],[0.28,0.880],[0.70,0.948],
+    [0.50,0.035],[0.50,0.985],[0.16,0.470],[0.84,0.560]];
+  const isMobile=()=>window.innerWidth<640;
 
   function tree(x,y,sc){
     const h=44*sc,w=30*sc;
@@ -996,8 +1011,13 @@ if(!window.storage){
 
   function renderMap(){
     const R=state.realms, n=R.length;
-    const W=1060, H=1080, cx=W*0.5, cy=H*0.585;
+    const MOB=isMobile();
+    const W=MOB?580:1060, H=MOB?1560:1080;
+    const cx=W*0.5, cy=H*(MOB?0.505:0.585);
+    const plots=MOB?PLOTS_M:PLOTS;
+    const horizon=H*(MOB?0.20:0.32);
     const rnd=rngMaker(131);
+    const f=(v)=>(v).toFixed(0);
     let bg=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bản đồ thế giới của mình">
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
@@ -1012,92 +1032,124 @@ if(!window.storage){
           <stop offset="0%" stop-color="#e0bb6a"/><stop offset="100%" stop-color="#c2705a"/></linearGradient>
       </defs>
       <rect width="${W}" height="${H}" fill="url(#sky)"/>
-      <circle cx="${(W*0.8).toFixed(0)}" cy="70" r="120" fill="url(#sun)"/>
-      <circle cx="${(W*0.8).toFixed(0)}" cy="70" r="34" fill="#fff8dc"/>`;
-    // núi xa (mờ) -> gần (đậm)
-    bg+=`<path d="M 0 250 L 150 128 L 250 232 L 360 150 L 470 246 L 600 140 L 720 240 L 850 158 L ${W} 252 L ${W} 300 L 0 300 Z" fill="#b9b6cf" opacity=".75"/>
-      <path d="M 150 128 L 190 172 L 160 180 L 128 164 Z" fill="#fff" opacity=".8"/>
-      <path d="M 600 140 L 642 186 L 610 194 L 578 176 Z" fill="#fff" opacity=".8"/>
-      <path d="M 0 296 L 130 214 L 270 296 L 410 226 L 560 300 L 700 224 L 860 300 L ${W} 240 L ${W} 350 L 0 350 Z" fill="#9a97b8" opacity=".85"/>
-      <rect x="0" y="240" width="${W}" height="90" fill="#fff" opacity=".28"/>`;
-    // đồi lớp
-    bg+=`<path d="M 0 330 Q 200 292 420 326 Q 660 362 ${W} 316 L ${W} 470 L 0 470 Z" fill="#a3cd84"/>
-      <path d="M 0 400 Q 260 356 520 400 Q 780 444 ${W} 392 L ${W} ${H} L 0 ${H} Z" fill="url(#gNear)"/>`;
-    for(let k=0;k<9;k++){const yy=430+k*74;
-      bg+=`<path d="M -20 ${yy} Q ${(W*0.5).toFixed(0)} ${(yy-26)} ${W+20} ${yy}" stroke="#57923f" stroke-opacity=".2" stroke-width="22" fill="none"/>`;}
-    // sông + cầu
-    const river=`M -40 352 C 210 400, 90 520, 250 600 S 130 780, 300 ${H+40}`;
-    bg+=`<path d="${river}" stroke="#cdeecf" stroke-width="62" fill="none" opacity=".55"/>
-      <path d="${river}" stroke="url(#water)" stroke-width="44" fill="none"/>
-      <path d="${river}" stroke="#fff" stroke-opacity=".35" stroke-width="6" fill="none" stroke-dasharray="26 40"/>`;
-    bg+=`<g transform="translate(233,614) rotate(-24)">
+      <circle cx="${f(W*0.78)}" cy="${f(horizon*0.28)}" r="${f(W*0.12)}" fill="url(#sun)"/>
+      <circle cx="${f(W*0.78)}" cy="${f(horizon*0.28)}" r="${f(W*0.033)}" fill="#fff8dc"/>`;
+    // núi xa -> gần
+    const mtn=(yBase,amp,fill,op)=>{
+      let d=`M 0 ${f(yBase)}`;
+      const pts=[[0.14,-1],[0.24,.15],[0.34,-.75],[0.44,.2],[0.57,-.95],[0.68,.1],[0.80,-.8],[1,.2]];
+      pts.forEach(pt=>{d+=` L ${f(W*pt[0])} ${f(yBase+amp*pt[1])}`;});
+      d+=` L ${W} ${f(yBase+amp*0.9)} L 0 ${f(yBase+amp*0.9)} Z`;
+      return `<path d="${d}" fill="${fill}" opacity="${op}"/>`;
+    };
+    bg+=mtn(horizon*0.78,horizon*0.42,"#b9b6cf",".75");
+    bg+=mtn(horizon*0.95,horizon*0.34,"#9a97b8",".85");
+    bg+=`<rect x="0" y="${f(horizon*0.72)}" width="${W}" height="${f(horizon*0.42)}" fill="#fff" opacity=".28"/>`;
+    // đồi
+    bg+=`<path d="M 0 ${f(horizon*1.02)} Q ${f(W*0.2)} ${f(horizon*0.9)} ${f(W*0.42)} ${f(horizon*1.01)}
+      Q ${f(W*0.66)} ${f(horizon*1.12)} ${W} ${f(horizon*0.98)} L ${W} ${f(horizon*1.5)} L 0 ${f(horizon*1.5)} Z" fill="#a3cd84"/>
+      <path d="M 0 ${f(horizon*1.24)} Q ${f(W*0.26)} ${f(horizon*1.1)} ${f(W*0.52)} ${f(horizon*1.24)}
+      Q ${f(W*0.78)} ${f(horizon*1.38)} ${W} ${f(horizon*1.22)} L ${W} ${H} L 0 ${H} Z" fill="url(#gNear)"/>`;
+    const bands=MOB?14:9;
+    for(let k=0;k<bands;k++){const yy=horizon*1.34+k*((H-horizon*1.34)/bands);
+      bg+=`<path d="M -20 ${f(yy)} Q ${f(W*0.5)} ${f(yy-W*0.025)} ${W+20} ${f(yy)}" stroke="#57923f" stroke-opacity=".2" stroke-width="${f(W*0.021)}" fill="none"/>`;}
+    // sông
+    const river=MOB
+      ? `M ${f(W*-0.06)} ${f(horizon*1.06)} C ${f(W*0.3)} ${f(H*0.22)}, ${f(W*0.02)} ${f(H*0.36)}, ${f(W*0.16)} ${f(H*0.5)} S ${f(W*0.0)} ${f(H*0.74)}, ${f(W*0.14)} ${f(H+40)}`
+      : `M -40 ${f(horizon*1.1)} C ${f(W*0.2)} ${f(H*0.37)}, ${f(W*0.085)} ${f(H*0.48)}, ${f(W*0.236)} ${f(H*0.555)} S ${f(W*0.123)} ${f(H*0.72)}, ${f(W*0.283)} ${f(H+40)}`;
+    const rw=MOB?W*0.075:44;
+    bg+=`<path d="${river}" stroke="#cdeecf" stroke-width="${f(rw*1.4)}" fill="none" opacity=".55"/>
+      <path d="${river}" stroke="url(#water)" stroke-width="${f(rw)}" fill="none"/>
+      <path d="${river}" stroke="#fff" stroke-opacity=".35" stroke-width="${f(rw*0.14)}" fill="none" stroke-dasharray="26 40"/>`;
+    // cầu gỗ
+    const bx=MOB?W*0.17:W*0.22, by=MOB?H*0.47:H*0.568, bs=MOB?W/580*0.9:1;
+    bg+=`<g transform="translate(${f(bx)},${f(by)}) rotate(-24) scale(${bs.toFixed(2)})">
       <rect x="-52" y="-12" width="104" height="20" rx="5" fill="#a87c4e"/>
       <rect x="-52" y="-16" width="104" height="7" rx="3" fill="#c99a63"/>
       <rect x="-46" y="-30" width="5" height="18" fill="#8a6338"/><rect x="41" y="-30" width="5" height="18" fill="#8a6338"/></g>`;
     // hồ + thuyền
-    bg+=`<ellipse cx="${(W*0.86).toFixed(0)}" cy="880" rx="158" ry="86" fill="#cdeecf" opacity=".6"/>
-      <ellipse cx="${(W*0.86).toFixed(0)}" cy="880" rx="142" ry="72" fill="url(#water)"/>
-      <path d="M ${(W*0.79).toFixed(0)} 862 q 22 -8 44 0" stroke="#fff" stroke-opacity=".45" stroke-width="4" fill="none"/>
-      <path d="M ${(W*0.85).toFixed(0)} 902 q 22 -8 44 0" stroke="#fff" stroke-opacity=".35" stroke-width="4" fill="none"/>
-      <g transform="translate(${(W*0.88).toFixed(0)},866)">
+    const lx=W*(MOB?0.80:0.86), ly=H*(MOB?0.235:0.815), lrx=W*(MOB?0.20:0.134), lry=H*(MOB?0.038:0.08);
+    bg+=`<ellipse cx="${f(lx)}" cy="${f(ly)}" rx="${f(lrx*1.11)}" ry="${f(lry*1.19)}" fill="#cdeecf" opacity=".6"/>
+      <ellipse cx="${f(lx)}" cy="${f(ly)}" rx="${f(lrx)}" ry="${f(lry)}" fill="url(#water)"/>
+      <path d="M ${f(lx-lrx*0.5)} ${f(ly-lry*0.2)} q ${f(lrx*0.16)} ${f(-lry*0.14)} ${f(lrx*0.32)} 0" stroke="#fff" stroke-opacity=".45" stroke-width="4" fill="none"/>
+      <g transform="translate(${f(lx+lrx*0.15)},${f(ly-lry*0.25)}) scale(${(MOB?0.8:1)})">
         <path d="M -22 0 Q 0 12 22 0 L 16 -7 L -16 -7 Z" fill="#c96a4e"/>
         <rect x="-1.6" y="-40" width="3.2" height="34" fill="#8a7457"/>
         <path d="M 2 -38 L 24 -14 L 2 -14 Z" fill="#fffdf6"/></g>`;
 
-    // vị trí so le
+    // vị trí vùng đất
+    const top=horizon*1.28, span=H-top-(MOB?60:70);
     const nodes=R.map((r,i)=>{
-      const pl=PLOTS[i%PLOTS.length];
-      const extra=Math.floor(i/PLOTS.length);
-      const x=pl[0]*W+(extra?((rnd()-0.5)*90):0);
-      const y=340+pl[1]*(H-430)+(extra?((rnd()-0.5)*70):0);
-      const depth=(y-330)/(H-330);
-      return {r,x,y,sc:0.66+depth*0.62,p:realmProgress(r.id),cnt:entriesOf(r.id).length};
+      const pl=plots[i%plots.length];
+      const extra=Math.floor(i/plots.length);
+      const x=pl[0]*W+(extra?((rnd()-0.5)*W*0.1):0);
+      const y=top+pl[1]*span+(extra?((rnd()-0.5)*60):0);
+      const depth=(y-top)/span;
+      return {r,x,y,sc:(MOB?0.82:0.66)+depth*(MOB?0.36:0.62),p:realmProgress(r.id),cnt:entriesOf(r.id).length};
     });
-    // đường mòn ngoằn ngoèo, dài ngắn khác nhau
+    // đường mòn ngoằn ngoèo
     let roads="";
     nodes.forEach((nd,i)=>{
-      const vx=nd.x-cx, vy=nd.y-cy, len=Math.hypot(vx,vy);
+      const vx=nd.x-cx, vy=nd.y-cy, len=Math.hypot(vx,vy)||1;
       const px=-vy/len, py=vx/len;
-      const b1=(rnd()-0.5)*0.9+ (i%2?0.34:-0.34), b2=(rnd()-0.5)*1.1+(i%3?-0.3:0.42);
+      const b1=(rnd()-0.5)*0.9+(i%2?0.34:-0.34), b2=(rnd()-0.5)*1.1+(i%3?-0.3:0.42);
       const c1x=cx+vx*0.3+px*len*b1*0.5, c1y=cy+vy*0.3+py*len*b1*0.5;
       const c2x=cx+vx*0.72+px*len*b2*0.42, c2y=cy+vy*0.72+py*len*b2*0.42;
       const sx=cx+vx*0.10, sy=cy+vy*0.10+16;
-      const d=`M ${sx.toFixed(0)} ${sy.toFixed(0)} C ${c1x.toFixed(0)} ${c1y.toFixed(0)}, ${c2x.toFixed(0)} ${c2y.toFixed(0)}, ${nd.x.toFixed(0)} ${(nd.y+4).toFixed(0)}`;
-      const wdt=15+nd.sc*10;
+      const d=`M ${f(sx)} ${f(sy)} C ${f(c1x)} ${f(c1y)}, ${f(c2x)} ${f(c2y)}, ${f(nd.x)} ${f(nd.y+4)}`;
+      const wdt=(MOB?13:15)+nd.sc*(MOB?7:10);
       roads+=`<path d="${d}" stroke="#b89b6a" stroke-width="${(wdt+6).toFixed(1)}" fill="none" stroke-linecap="round" opacity=".55"/>`;
       roads+=`<path d="${d}" stroke="#e5d2a6" stroke-width="${wdt.toFixed(1)}" fill="none" stroke-linecap="round"/>`;
       roads+=`<path d="${d}" stroke="#fffaf0" stroke-opacity=".8" stroke-width="2.6" stroke-dasharray="10 15" fill="none"/>`;
     });
-    // cảnh vật rải rác
-    let scenery=[];
+    // cảnh vật
+    const scenery=[];
     let placed=0,guard=0;
-    while(placed<34&&guard<800){
+    const want=MOB?26:34;
+    while(placed<want&&guard<900){
       guard++;
-      const tx=30+rnd()*(W-60), ty=360+rnd()*(H-410);
-      if(Math.hypot(tx-cx,(ty-cy)*1.25)<215)continue;
-      if(nodes.some(nd=>Math.hypot(tx-nd.x,(ty-nd.y)*1.3)<118))continue;
-      if(Math.hypot(tx-W*0.86,(ty-880)*1.7)<200)continue;
-      const depth=(ty-330)/(H-330), sc=0.55+depth*0.85;
+      const tx=W*0.05+rnd()*(W*0.9), ty=top-20+rnd()*(span+40);
+      if(Math.hypot(tx-cx,(ty-cy)*(MOB?0.7:1.25))<(MOB?150:215))continue;
+      if(nodes.some(nd=>Math.hypot(tx-nd.x,(ty-nd.y)*(MOB?0.9:1.3))<(MOB?96:118)))continue;
+      if(Math.hypot(tx-lx,(ty-ly)*1.7)<(MOB?150:200))continue;
+      const depth=(ty-top)/span, sc=(MOB?0.7:0.55)+depth*(MOB?0.6:0.85);
       const kind=rnd();
       scenery.push({y:ty,svg:kind<0.66?tree(tx,ty,sc):(kind<0.86?bush(tx,ty,sc):rock(tx,ty,sc))});
       placed++;
     }
-    // vẽ theo thứ tự chiều sâu: xa trước, gần sau
+    // vẽ theo chiều sâu
     const layer=[];
     nodes.forEach((nd,i)=>layer.push({y:nd.y,svg:building(nd,i)}));
-    scenery.forEach(s=>layer.push(s));
-    layer.push({y:cy,svg:castle(cx,cy,worldPct(),state.entries.length,1)});
+    scenery.forEach(sc=>layer.push(sc));
+    layer.push({y:cy,svg:castle(cx,cy,worldPct(),state.entries.length,MOB?0.92:1)});
     layer.sort((a,b)=>a.y-b.y);
 
-    const svg=bg+roads+layer.map(l=>l.svg).join("")+`</svg>`;
-    $("#map-svg").innerHTML=svg;
+    const box=$("#map-svg");
+    box.classList.toggle("mob",MOB);
+    box.innerHTML=bg+roads+layer.map(l=>l.svg).join("")+`</svg>`;
     $("#hud-pct").textContent=worldPct()+"%";
     $("#hud-sub").textContent="thế giới đã dựng";
+    $("#map-hint").textContent=MOB
+      ? "Vuốt dọc để đi quanh thế giới · chạm vào một nơi để bước vào"
+      : "Chạm vào một nơi để bước vào";
     $$("#map-svg .node").forEach(g=>{
       g.style.cursor="pointer";
       g.addEventListener("click",()=>{curRealm=g.dataset.rid;showRealm();});
     });
   }
+  // phóng to / vừa màn hình
+  $("#map-zoom").addEventListener("click",()=>{
+    const box=$("#map-svg"), on=box.classList.toggle("zoom");
+    $("#map-zoom").textContent=on?"↔ Vừa màn hình":"🔍 Phóng to để nhìn rõ";
+  });
+  // đổi bố cục khi xoay ngang / đổi kích thước
+  let wasMobile=isMobile(), rsTimer=null;
+  window.addEventListener("resize",()=>{
+    clearTimeout(rsTimer);
+    rsTimer=setTimeout(()=>{
+      if(isMobile()!==wasMobile){wasMobile=isMobile();if(!curRealm)renderMap();}
+    },250);
+  });
 
   // ================= LAWS =================
   function renderLaws(){
