@@ -175,6 +175,37 @@
   .entry .e-feel b{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--plum);margin-bottom:3px}
   .entry .e-tools{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}
 
+  label.fl.hidden{display:none}
+  .stagerow{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .stagebtn{flex:1 1 150px;text-align:left;background:#fffdf9;border:1.5px solid var(--edge);border-radius:12px;
+    padding:9px 12px;cursor:pointer;font-family:inherit;transition:.15s}
+  .stagebtn b{display:block;font-family:'Fraunces',serif;font-size:.95rem;font-weight:600;color:var(--ink)}
+  .stagebtn small{color:var(--muted);font-size:.74rem;display:block;line-height:1.35}
+  .stagebtn.on[data-stage="want"]{border-color:#7fa86b;background:#f0f5ec}
+  .stagebtn.on[data-stage="building"]{border-color:#c99b3f;background:#fbf3e2}
+  .stagebtn.on[data-stage="lived"]{border-color:var(--plum-2);background:#f6eef6}
+  .stage-pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:600}
+  .stage-pill.want{background:#eef4ea;color:#4e6b45}
+  .stage-pill.building{background:#fbf2df;color:#8a6a1f}
+  .stage-pill.lived{background:#f4ecf5;color:#7a5a9e}
+
+  .deep-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--edge)}
+  .deep-row .dlabel{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--plum);
+    font-weight:700;width:100%;margin-bottom:2px}
+  .deep-btn{background:#f6eef6;border:1px solid #e2d3e6;color:var(--plum);border-radius:999px;font-family:inherit;
+    font-size:.78rem;padding:4px 11px;cursor:pointer;transition:.15s}
+  .deep-btn:hover{background:var(--plum);color:#fff;border-color:var(--plum)}
+  .deep-btn.has{background:var(--plum);color:#fff;border-color:var(--plum)}
+  .chain{margin:10px 0 0 0;padding-left:14px;border-left:2px solid #e2d3e6}
+  .chain-item{margin-bottom:9px}
+  .chain-item .ci-q{font-size:.78rem;color:var(--plum);font-weight:600}
+  .chain-item .ci-t{font-family:'Fraunces',serif;font-size:.98rem;line-height:1.5;margin:2px 0 0;white-space:pre-wrap}
+  .chain-item .ci-del{background:none;border:none;color:#d6c5cd;cursor:pointer;font-size:.8rem;padding:0 4px}
+  .chain-item .ci-del:hover{color:var(--rose)}
+  .thread{font-size:.8rem;color:var(--muted);margin-top:8px;font-style:italic}
+  .sec-head{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);font-weight:700;
+    margin:16px 2px 7px;display:flex;align-items:center;gap:8px}
+  .sec-head span{flex:1;height:1px;background:var(--edge)}
   .oq{background:#faf3ec;border:1px dashed #dcc9b6;border-radius:12px;padding:12px 15px;margin-bottom:9px;
     cursor:pointer;transition:.15s;display:flex;gap:11px;align-items:flex-start}
   .oq:hover{border-color:var(--terra);background:#fbeee2}
@@ -232,6 +263,49 @@
     font-family:'Fraunces',serif;font-size:.96rem;color:var(--ink-soft);cursor:pointer;line-height:1.45}
   .qlist button:hover{border-color:var(--terra);background:#fbeee2;color:var(--ink)}
 
+  .yearbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 2px 16px}
+  .yearbar select{width:auto;min-width:120px}
+  .board{position:relative;border-radius:20px;overflow:hidden;margin-bottom:8px;
+    background:linear-gradient(150deg,#4a3168,#2c1f45);box-shadow:var(--shadow)}
+  .board img{display:block;width:100%;height:auto}
+  .board .b-empty{padding:46px 24px;text-align:center;color:#cbb4c4}
+  .board .b-empty .bi{font-size:2.4rem;display:block;margin-bottom:8px}
+  .board .b-empty p{font-family:'Fraunces',serif;font-style:italic;margin:0 0 16px;color:#e2d3e6}
+  .board .b-tools{position:absolute;top:12px;right:12px;display:flex;gap:6px}
+  .board .b-tools button{background:rgba(44,31,69,.78);border:1px solid rgba(232,196,127,.45);color:#f3ecdf;
+    border-radius:999px;font-family:inherit;font-size:.76rem;padding:5px 12px;cursor:pointer;backdrop-filter:blur(4px)}
+  .board .b-tools button:hover{border-color:#e8c47f;color:#e8c47f}
+  .board-cap{text-align:center;font-size:.8rem;color:var(--muted);font-style:italic;margin:0 0 22px}
+  .btn-gold{background:#e8c47f;color:#2c1f45;border:none;border-radius:999px;font-family:inherit;font-weight:700;
+    font-size:.95rem;padding:11px 26px;cursor:pointer}
+  .btn-gold:hover{background:#f0d494}
+
+  .real-head{background:linear-gradient(150deg,#fdf6e8,#f7edda);border:1px solid #e8d9b8;border-radius:16px;
+    padding:18px 20px;margin-bottom:16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .real-head .rh-num{font-family:'Fraunces',serif;font-size:2.2rem;font-weight:600;color:var(--terra);line-height:1}
+  .real-head .rh-t{flex:1;min-width:180px}
+  .real-head h3{margin:0;font-family:'Fraunces',serif;font-weight:600;font-size:1.1rem}
+  .real-head p{margin:2px 0 0;color:var(--muted);font-size:.86rem}
+  .real-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+  .real-card{background:var(--paper);border:1px solid var(--edge);border-radius:16px;overflow:hidden;
+    box-shadow:0 8px 22px -22px rgba(51,37,58,.5);cursor:pointer;transition:.16s;position:relative}
+  .real-card:hover{transform:translateY(-3px);border-color:var(--terra)}
+  .real-card .rc-img{width:100%;height:150px;object-fit:cover;display:block;background:#f2e7dc}
+  .real-card .rc-noimg{height:150px;display:grid;place-items:center;font-size:2rem;background:#f6ece2;color:#c9ae94}
+  .real-card .rc-body{padding:13px 15px}
+  .real-card .rc-title{font-family:'Fraunces',serif;font-weight:600;font-size:1rem;line-height:1.35}
+  .real-card .rc-meta{font-size:.76rem;color:var(--muted);margin-top:4px}
+  .real-card .rc-note{font-size:.86rem;color:var(--ink-soft);margin-top:6px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .real-card .rc-badge{position:absolute;top:10px;left:10px;background:rgba(255,251,245,.94);border-radius:999px;
+    padding:3px 10px;font-size:.72rem;font-weight:600;color:var(--terra)}
+  .real-card.add{border-style:dashed;display:grid;place-items:center;text-align:center;color:var(--muted);min-height:200px}
+  .real-card.add span{font-size:1.8rem;display:block}
+  .lightbox{position:fixed;inset:0;z-index:70;background:rgba(30,20,38,.92);display:grid;place-items:center;padding:16px}
+  .lightbox[hidden]{display:none}
+  .lightbox img{max-width:100%;max-height:88vh;border-radius:12px}
+  .lightbox button{position:absolute;top:18px;right:18px;background:rgba(255,255,255,.15);border:none;color:#fff;
+    width:38px;height:38px;border-radius:50%;font-size:1.1rem;cursor:pointer}
   .loves-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
   .love-card{background:linear-gradient(150deg,#fff6ee,#fdefe4);border:1px solid #f0d9c4;border-radius:16px;
     padding:16px 18px;cursor:pointer;transition:.16s;position:relative;overflow:hidden;
@@ -270,7 +344,7 @@
     <div class="meter">
       <div><b id="m-entries">0</b><span>Điều đã viết</span></div>
       <div><b id="m-likes">0</b><span>Điều mình thích 💛</span></div>
-      <div><b id="m-words">0</b><span>Chữ</span></div>
+      <div><b id="m-deep">0</b><span>Tầng đã đào 🌀</span></div>
       <div><b id="m-pct">0%</b><span>Thế giới đã vẽ</span></div>
       <div><b id="m-letters">0</b><span>Lá thư</span></div>
     </div>
@@ -280,6 +354,7 @@
     <button class="tab" role="tab" aria-selected="true"  data-tab="map">Bản đồ 🗺️</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="today">Viết hôm nay</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="loves">Yêu thích 💛</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="vision">Vision 🖼️</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="wander">Dạo chơi ✨</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="letters">Thư ✉️</button>
   </nav>
@@ -357,9 +432,24 @@
         <label class="fl" for="e-text" id="e-text-label">Câu trả lời của mình</label>
         <textarea id="e-text" rows="4" placeholder="Viết thoải mái, càng cụ thể càng tốt. Đừng viết cái mình 'nên' muốn — viết cái mình thật sự muốn."></textarea>
 
+        <label class="fl core-f" for="e-why">Vì sao mình muốn điều này?
+          <span style="text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted)">— để trống cũng được, nhưng đây là chỗ bắt đầu đi xuống</span></label>
+        <textarea id="e-why" rows="2" placeholder="Vì nó cho mình…"></textarea>
+
         <label class="fl" for="e-feel">Khi điều này là thật, mình cảm thấy thế nào?
           <span style="text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted)">— tả bằng giác quan: mình thấy gì, nghe gì, trong người ra sao</span></label>
         <textarea id="e-feel" rows="2" placeholder="Ví dụ: một cảm giác nhẹ ở lồng ngực, như vừa đặt được túi xuống sau chuyến đi dài…"></textarea>
+
+        <label class="fl core-f" for="e-learn">Điều này dạy mình gì về bản thân?
+          <span style="text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted)">— thường là câu khó nhất, và đáng nhất</span></label>
+        <textarea id="e-learn" rows="2" placeholder="Có lẽ mình là kiểu người…"></textarea>
+
+        <label class="fl" id="stage-label">Điều này đang ở đâu trong đời mình?</label>
+        <div class="stagerow" id="e-stages">
+          <button class="stagebtn on" data-stage="want" type="button"><b>🌱 Mình muốn</b><small>Điều mình mong có</small></button>
+          <button class="stagebtn" data-stage="building" type="button"><b>🌿 Đang xây</b><small>Đang đưa vào cuộc sống</small></button>
+          <button class="stagebtn" data-stage="lived" type="button"><b>✨ Đã sống</b><small>Mình đã trải nghiệm rồi</small></button>
+        </div>
 
         <div class="photo-row" id="e-photos"></div>
         <div class="row-actions">
@@ -367,6 +457,12 @@
         </div>
       </div>
 
+      <div class="note">
+        <b>Bốn câu hỏi chạy xuyên suốt.</b> Ba ô bên trên chính là ba câu đầu: <i>mình muốn gì · vì sao · nó có cảm giác thế nào</i>,
+        cộng thêm câu cuối <i>nó dạy mình gì về bản thân</i>. Viết được câu nào hay câu đó, để trống cũng không sao.
+        Muốn đi sâu hơn nữa thì sau khi lưu, bấm các nút <b>Đào sâu</b> dưới câu trả lời:
+        <i>dựng một cảnh · có thật là của mình · nếu ngược lại · mình sợ gì · làm sao thành thật</i>.
+      </div>
       <div class="note">
         <b>Không có câu trả lời đúng.</b> Có ngày mình viết ba dòng, có ngày ba trang, có ngày chỉ đọc lại thôi
         cũng được. Câu hỏi nào chưa trả lời được thì cứ để đó — nó sẽ chờ. Điều duy nhất nên tránh là viết điều
@@ -387,6 +483,30 @@
         <div class="card" id="loves-head"></div>
         <div id="loves-list"></div>
       </div>
+    </section>
+
+    <!-- VISION BOARD -->
+    <section class="panel" id="vision" role="tabpanel">
+      <p class="lede">Đầu năm mình dán lên đây tấm bảng của những điều mình muốn. Cuối năm, bên dưới nó là những gì đã thành thật — có ảnh làm bằng chứng.</p>
+
+      <div class="yearbar">
+        <select id="v-year"></select>
+        <button class="ghost-btn" id="v-addyear">＋ Thêm năm</button>
+      </div>
+
+      <div class="section-h"><h2>Bảng tầm nhìn <span id="v-y1"></span></h2></div>
+      <div class="board" id="v-board"></div>
+      <p class="board-cap" id="v-cap"></p>
+
+      <div class="real-head">
+        <div class="rh-num" id="v-count">0</div>
+        <div class="rh-t">
+          <h3>Đã thành thật <span id="v-y2"></span></h3>
+          <p id="v-sub">Mỗi điều mình thật sự đạt được, kèm ảnh để ghi nhận.</p>
+        </div>
+        <button class="btn" id="v-add">＋ Ghi nhận một điều</button>
+      </div>
+      <div class="real-grid" id="v-grid"></div>
     </section>
 
     <!-- WANDER -->
@@ -450,6 +570,42 @@
     <div class="row-actions">
       <button class="ghost-btn" id="lvm-cancel">Đóng</button>
       <button class="btn" id="lvm-save" disabled>Thêm vào danh sách</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="real-modal" hidden>
+  <div class="modal-box">
+    <h3 id="rm-title">✨ Một điều đã thành thật</h3>
+    <p class="sub">Điều gì đó mình đã thật sự làm được, đi được, trở thành được trong năm nay.</p>
+    <label class="fl" for="rm-name">Điều đó là gì</label>
+    <input type="text" id="rm-name" placeholder="Ví dụ: Đi Đà Lạt một mình lần đầu tiên">
+    <label class="fl" for="rm-date">Ngày nó xảy ra</label>
+    <input type="text" id="rm-date" placeholder="YYYY-MM-DD" inputmode="numeric" style="width:170px">
+    <label class="fl" for="rm-realm">Thuộc vùng đất nào</label>
+    <select id="rm-realm"></select>
+    <label class="fl" for="rm-note">Cảm giác khi nó thành thật</label>
+    <textarea id="rm-note" rows="3" placeholder="Nó có giống như mình tưởng tượng không? Điều gì làm mình bất ngờ?"></textarea>
+    <div class="photo-row" id="rm-photos"></div>
+    <div class="row-actions">
+      <button class="ghost-btn" id="rm-del" style="margin-right:auto;display:none">🗑️ Xóa</button>
+      <button class="ghost-btn" id="rm-cancel">Đóng</button>
+      <button class="btn" id="rm-save" disabled>Lưu</button>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" hidden><button id="lb-close">✕</button><img id="lb-img" alt="Ảnh"></div>
+
+<div class="modal" id="deep-modal" hidden>
+  <div class="modal-box">
+    <h3 id="dm-title">Đào sâu thêm</h3>
+    <p class="sub" id="dm-origin"></p>
+    <label class="fl" id="dm-q">…</label>
+    <textarea id="dm-text" rows="3" placeholder="Viết thoải mái. Không cần hay, chỉ cần thật."></textarea>
+    <div class="row-actions">
+      <button class="ghost-btn" id="dm-cancel">Đóng</button>
+      <button class="btn" id="dm-save" disabled>Lưu</button>
     </div>
   </div>
 </div>
@@ -521,126 +677,298 @@ if(!window.storage){
   const $=(s,r=document)=>r.querySelector(s);
   const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 
+  // mỗi vùng đất gồm nhiều "khu" — mỗi khu một chùm câu hỏi
   const REALMS=[
-    {id:"partner",icon:"💍",name:"Người bạn đời của mình",short:"Bạn đời",likeLabel:"100 điều mình yêu ở người ấy",questions:[
-      "Khi ở cạnh người ấy, mình là phiên bản nào của chính mình?",
-      "Buổi sáng thứ Bảy của hai đứa diễn ra thế nào — kể từ lúc mở mắt?",
-      "Người ấy làm gì khi thấy mình mệt mỏi hay buồn?",
-      "Điều gì ở người ấy khiến mình thấy an toàn?",
-      "Hai đứa bất đồng như thế nào — và làm lành ra sao?",
-      "Người ấy cư xử với người phục vụ, người lạ ngoài đường ra sao?",
-      "Mình muốn được chạm vào, được ôm như thế nào?",
-      "Người ấy có tham vọng riêng gì, và mình đứng ở đâu trong đó?",
-      "Bữa tối bình thường nhất của hai đứa trông thế nào?",
-      "Điều gì mình tuyệt đối không thỏa hiệp trong một mối quan hệ?",
-      "Người ấy khiến mình cười vì điều gì?",
-      "Mười năm nữa, hai đứa đang ở đâu, đang làm gì?",
-      "Người ấy đối xử với gia đình mình như thế nào?",
-      "Điều gì mình mang lại cho người ấy mà không ai khác mang lại được?",
-      "Khi kể về mình với bạn bè, người ấy nói gì?",
-      "Hai đứa im lặng cùng nhau có dễ chịu không — và trông như thế nào?"
-    ]},
-    {id:"family",icon:"🏮",name:"Gia đình",short:"Gia đình",likeLabel:"100 điều mình trân trọng ở gia đình",questions:[
-      "Một bữa cơm gia đình mà mình muốn có, cụ thể là gì?",
-      "Mình muốn bố mẹ già đi như thế nào, và mình ở đâu trong bức tranh đó?",
-      "Điều gì trong gia đình mình muốn giữ lại, điều gì mình muốn dừng ở đời mình?",
-      "Nếu có con, mình muốn con lớn lên trong bầu không khí nào?",
-      "Một truyền thống nhỏ mình muốn tự tạo ra?",
-      "Mình muốn được nhớ đến như thế nào trong gia đình?",
-      "Điều gì mình chưa từng nói với bố mẹ mà mình muốn nói?",
-      "Ngày Tết trong thế giới của mình diễn ra thế nào?",
-      "Mình muốn chăm sóc người thân theo cách nào — và được chăm sóc ra sao?"
-    ]},
-    {id:"friends",icon:"🤝",name:"Bạn bè & những người quanh mình",short:"Bạn bè",likeLabel:"100 điều mình quý ở bạn bè mình",questions:[
-      "Ai là những người mình muốn giữ lại trong đời? Vì sao là họ?",
-      "Một tình bạn tốt, với mình, trông như thế nào?",
-      "Mình muốn là kiểu bạn nào với người khác?",
-      "Kiểu người nào mình quyết định không để bước vào thế giới của mình nữa?",
-      "Ai là người mình gọi đầu tiên khi có tin vui? Khi có tin buồn?",
-      "Điều gì khiến mình thấy được thấu hiểu?",
-      "Một buổi tối tụ tập lý tưởng của mình và bạn bè?",
-      "Mình muốn bạn bè nói gì về mình khi mình không có mặt?"
-    ]},
-    {id:"travel",icon:"✈️",name:"Du lịch & những vùng đất",short:"Du lịch",likeLabel:"100 nơi & trải nghiệm mình sẽ đến",questions:[
-      "Đất nước nào mình sẽ đến, và điều đầu tiên mình làm khi đặt chân xuống?",
-      "Mình thích kiểu chuyến đi nào — chậm rãi hay dày đặc?",
-      "Một buổi sáng ở nơi xa lạ của mình diễn ra thế nào?",
-      "Mình muốn ăn gì, ở đâu, cùng ai?",
-      "Chuyến đi nào mình muốn đi một mình?",
-      "Ngoài đồ vật, mình mang gì về từ mỗi chuyến đi?",
-      "Nơi nào mình muốn quay lại nhiều lần trong đời?",
-      "Chuyến đi trong mơ — kể từ lúc ra sân bay?",
-      "Một trải nghiệm mình nhất định phải có trước năm 40 tuổi?",
-      "Mình muốn sống thử ở một thành phố nào trong vài tháng?"
-    ]},
-    {id:"work",icon:"💼",name:"Công việc & sự nghiệp",short:"Công việc",likeLabel:"100 điều mình thích về công việc của mình",questions:[
-      "Vị trí mình đang giữ tên là gì, và một ngày làm việc diễn ra thế nào?",
-      "Con số thu nhập mà mình thấy đủ và xứng đáng là bao nhiêu?",
-      "Mình làm việc ở đâu — không gian đó trông như thế nào?",
-      "Điều gì trong công việc khiến mình quên mất thời gian?",
-      "Mình muốn quyền quyết định đến đâu?",
-      "Công việc của mình tạo ra thay đổi gì, cho ai?",
-      "Mình muốn làm việc bao nhiêu giờ một ngày, và lúc nào thì dừng?",
-      "Điều gì mình sẽ không đánh đổi vì tiền?",
-      "Mình muốn đồng nghiệp nhớ đến mình vì điều gì?",
-      "Kỹ năng nào mình muốn giỏi đến mức người khác tìm đến mình?",
-      "Nếu không cần tiền, mình vẫn sẽ làm phần nào của công việc này?"
-    ]},
-    {id:"money",icon:"🪙",name:"Tiền bạc & sự tự do",short:"Tiền & tự do",likeLabel:"100 điều tiền sẽ mua cho cuộc đời mình",questions:[
-      "Tiền để làm gì trong cuộc đời mình?",
-      "Con số nào khiến mình thấy an toàn?",
-      "Mình muốn tiêu tiền vào điều gì mà không phải do dự?",
-      "Tự do tài chính, cụ thể, là được làm gì?",
-      "Mình muốn cho đi như thế nào?",
-      "Mình muốn dạy con cháu điều gì về tiền?",
-      "Điều gì mình sẵn sàng chi mạnh tay, điều gì mình không tiếc khi bỏ qua?"
-    ]},
-    {id:"home",icon:"🏡",name:"Ngôi nhà & không gian sống",short:"Ngôi nhà",likeLabel:"100 chi tiết trong ngôi nhà của mình",questions:[
-      "Mở cửa vào nhà mình, mình thấy gì đầu tiên?",
-      "Buổi sáng trong nhà mình có mùi gì, âm thanh gì?",
-      "Góc nào trong nhà là của riêng mình?",
-      "Mình sống ở thành phố nào, khu nào — vì sao là nơi đó?",
-      "Ai hay ghé qua nhà mình, và họ làm gì ở đó?",
-      "Cửa sổ phòng mình nhìn ra cái gì?",
-      "Buổi tối trong nhà mình diễn ra như thế nào?"
-    ]},
-    {id:"self",icon:"🌱",name:"Con người mình đang trở thành",short:"Chính mình",likeLabel:"100 điểm tốt của mình",questions:[
-      "Mình muốn người khác cảm thấy gì khi ở cạnh mình?",
-      "Phiên bản mình của 5 năm nữa dậy lúc mấy giờ, làm gì đầu tiên?",
-      "Điều gì mình đang học và muốn thật giỏi?",
-      "Điều gì mình muốn buông bỏ?",
-      "Điều gì mình sẽ luôn nói 'có', điều gì mình luôn nói 'không'?",
-      "Mình muốn được nhớ đến như thế nào?",
-      "Mình xử lý một ngày tồi tệ như thế nào?",
-      "Điều gì mình từng sợ mà bây giờ không còn sợ nữa?",
-      "Nếu không ai đánh giá, mình sẽ sống khác đi ở chỗ nào?"
-    ]},
-    {id:"body",icon:"🧘",name:"Cơ thể & năng lượng",short:"Cơ thể",likeLabel:"100 điều mình biết ơn cơ thể mình",questions:[
-      "Một cơ thể khỏe mạnh, với mình, cảm giác như thế nào?",
-      "Mình thích vận động theo cách nào — cái gì khiến mình thấy vui chứ không phải phải cố?",
-      "Buổi sáng lý tưởng của mình bắt đầu ra sao?",
-      "Mình muốn ngủ dậy với cảm giác gì?",
-      "Mình đối xử với cơ thể mình bằng giọng điệu như thế nào?",
-      "Điều gì nạp lại năng lượng cho mình nhanh nhất?"
-    ]},
-    {id:"joy",icon:"🎨",name:"Sáng tạo & những điều làm vì vui",short:"Niềm vui",likeLabel:"100 điều làm mình vui",questions:[
-      "Mình làm gì chỉ vì vui, không vì tiền?",
-      "Điều gì khiến mình quên mất thời gian?",
-      "Kỹ năng nào mình muốn học chỉ vì thấy nó đẹp?",
-      "Mình muốn tạo ra cái gì trong đời này?",
-      "Một buổi chiều rảnh hoàn hảo của mình?",
-      "Hồi bé mình mê cái gì mà lớn lên bỏ quên?"
-    ]},
-    {id:"ordinary",icon:"📅",name:"Một ngày rất bình thường của mình",short:"Ngày thường",likeLabel:"100 khoảnh khắc đời thường mình yêu",questions:[
-      "7 giờ sáng mình đang làm gì?",
-      "Bữa trưa của mình diễn ra thế nào, cùng ai?",
-      "Chiều tối mình về nhà và làm gì đầu tiên?",
-      "Trước khi ngủ, ý nghĩ cuối cùng trong đầu mình là gì?",
-      "Một ngày hoàn hảo nhưng vẫn rất bình thường của mình?",
-      "Cuối tuần của mình trôi qua thế nào?",
-      "Điều nhỏ nào lặp lại mỗi ngày khiến mình thấy dễ chịu?"
-    ]}
+    {id:"self",icon:"🫀",name:"Mình — trung tâm của thế giới này",short:"Chính mình",
+     likeLabel:"100 điểm tốt của mình",sections:[
+      ["Mình là ai",[
+        "Mình là ai khi không có ai nhìn?",
+        "Phần nào ở mình mà mình thích nhất?",
+        "Lúc nào mình thấy giống mình nhất?",
+        "Mình mâu thuẫn ở chỗ nào — hai điều trái ngược cùng đúng với mình?",
+        "Ba giá trị mình sẽ không đánh đổi là gì?"]],
+      ["Mình đang trở thành ai",[
+        "Phần nào ở mình đang bị nén lại để vừa với cuộc sống hiện tại?",
+        "Điều gì mình đã lớn hơn nó rồi mà vẫn chưa buông?",
+        "Phiên bản mình của 5 năm nữa khác mình bây giờ ở điểm nào?",
+        "Điều gì mình muốn giữ gìn ở bản thân, không để đời mài mòn?"]],
+      ["Điều làm mình thấy sống",[
+        "Điều gì làm mình thấy SỐNG, chứ không chỉ thấy dễ chịu?",
+        "Điều gì rút cạn năng lượng của mình?",
+        "Dạo này mình đang thèm điều gì?",
+        "Kiểu môi trường nào kéo ra phiên bản tốt nhất của mình?",
+        "Điều gì mình thầm muốn mà ngại nói ra?"]],
+      ["Ranh giới & nỗi sợ",[
+        "Ranh giới nào của mình mà người khác hay bước qua?",
+        "Mình sợ điều gì nhất về cuộc đời mình?",
+        "Mình ghen tị với điều gì ở cuộc sống người khác — và sự ghen tị đó tiết lộ điều gì?"]]
+     ]},
+    {id:"inner",icon:"🌌",name:"Thế giới bên trong",short:"Bên trong",
+     likeLabel:"100 điều mình hay nghĩ tới",sections:[
+      ["Những gì đang chạy trong đầu",[
+        "Suy nghĩ nào cứ quay lại với mình dạo này?",
+        "Câu hỏi nào mình không ngừng nghĩ tới?",
+        "Điều gì mình cảm thấy mà chưa gọi tên được?",
+        "Cảm xúc nào lặp lại nhiều nhất trong tháng vừa rồi?"]],
+      ["Khao khát & nỗi sợ",[
+        "Mình đang khao khát điều gì mà chưa dám thừa nhận?",
+        "Nỗi sợ nào đang âm thầm quyết định lựa chọn của mình?",
+        "Nếu không ai đánh giá, mình sẽ sống khác đi ở chỗ nào?"]],
+      ["Ký ức & giấc mơ",[
+        "Ký ức nào cứ trở lại với mình mà mình không hiểu vì sao?",
+        "Giấc mơ nào mình nhớ rất lâu?",
+        "Khoảnh khắc nào mình muốn sống lại một lần nữa?"]]
+     ]},
+    {id:"partner",icon:"💍",name:"Người bạn đời của mình",short:"Bạn đời",
+     likeLabel:"100 điều mình yêu ở người ấy",sections:[
+      ["Anh ấy là người thế nào",[
+        "Anh ấy là người thế nào khi không ai nhìn?",
+        "Anh ấy đối xử ra sao với người không cho anh ấy được gì?",
+        "Quan hệ của anh ấy với tiền như thế nào?",
+        "Quan hệ của anh ấy với công việc như thế nào?",
+        "Anh ấy tham vọng đến đâu — và mức nào thì hợp với mình?",
+        "Anh ấy bộc lộ cảm xúc hay trầm lặng?",
+        "Kiểu thông minh nào hấp dẫn mình?",
+        "Chính trực, với mình, trông như thế nào?",
+        "Đặc điểm nào hấp dẫn mình nhưng thật ra không lành cho mình?",
+        "Điều gì là tuyệt đối không thỏa hiệp?"]],
+      ["Mình cảm thấy gì bên anh ấy",[
+        "Mình muốn hệ thần kinh của mình ở trạng thái nào khi ở cạnh anh ấy?",
+        "Mình muốn tình yêu có vị gì: bình yên, say đắm, tinh nghịch, mãnh liệt, vững chãi — hay pha trộn thế nào?",
+        "Hai đứa im lặng cùng nhau có dễ chịu không?",
+        "'Được thấu hiểu' cụ thể trông như thế nào?",
+        "Điều gì làm mình thấy mình được chọn?",
+        "Điều gì làm mình thấy an toàn về mặt cảm xúc?",
+        "Điều gì làm mình thấy mình được khao khát?"]],
+      ["Đời sống thường ngày",[
+        "Tối thứ Ba, cả hai đều mệt. Quan hệ của hai đứa trông thế nào?",
+        "Cuối tuần của hai đứa diễn ra ra sao?",
+        "Bao lâu thì mỗi người có thời gian riêng?",
+        "Bữa tối hai đứa nói chuyện gì?",
+        "Hai đứa có hay đi chơi xa không?",
+        "Có hay mời bạn bè đến nhà không?",
+        "Hai đứa có nấu ăn cùng nhau không?",
+        "Khi một người cần khoảng lặng thì chuyện gì xảy ra?"]],
+      ["Khi bất đồng",[
+        "Mình muốn bất đồng được xử lý như thế nào?",
+        "Hành vi nào là không chấp nhận được kể cả lúc giận?",
+        "Sau xung đột, mình cần bao lâu để được làm lành?",
+        "Một lời xin lỗi tử tế, với mình, trông như thế nào?",
+        "Mình cần người nói ngay hay người cần thời gian trước?"]],
+      ["Tiền bạc & gia đình chung",[
+        "Tài chính chung hay tách riêng một phần?",
+        "Hai đứa muốn sống ở mức sống nào?",
+        "An toàn tài chính quan trọng đến đâu với mình?",
+        "Có con hay không có con?",
+        "Việc nhà chia thế nào?",
+        "Quan hệ với gia đình hai bên ra sao?",
+        "'Là một đội' nghĩa là gì với mình?"]],
+      ["Câu hỏi lọc cuối cùng",[
+        "Nếu không ai trên đời biết mình có người đàn ông này, mình có còn muốn anh ấy không?"]]
+     ]},
+    {id:"family",icon:"🏮",name:"Gia đình",short:"Gia đình",
+     likeLabel:"100 điều mình trân trọng ở gia đình",sections:[
+      ["Gia đình mình muốn có",[
+        "Một bữa cơm gia đình mà mình muốn có, cụ thể là gì?",
+        "Mình muốn bố mẹ già đi như thế nào, và mình ở đâu trong bức tranh đó?",
+        "Điều gì trong gia đình mình muốn giữ, điều gì mình muốn dừng lại ở đời mình?",
+        "Một truyền thống nhỏ mình muốn tự tạo ra?",
+        "Ngày Tết trong thế giới của mình diễn ra thế nào?"]],
+      ["Những điều chưa nói",[
+        "Điều gì mình chưa từng nói với bố mẹ mà mình muốn nói?",
+        "Mình muốn được nhớ đến như thế nào trong gia đình?",
+        "Mình muốn chăm sóc người thân theo cách nào — và được chăm sóc ra sao?"]]
+     ]},
+    {id:"friends",icon:"🤝",name:"Bạn bè",short:"Bạn bè",
+     likeLabel:"100 điều mình quý ở bạn bè mình",sections:[
+      ["Tình bạn mình muốn",[
+        "Mình muốn tình bạn ở tuổi 30 trông như thế nào?",
+        "Mình muốn gặp bạn bè bao lâu một lần?",
+        "Nhiều bạn hay một nhóm nhỏ thân thiết?",
+        "Mình muốn nói những chuyện gì với bạn?",
+        "Hành vi nào của một người bạn làm mình thấy được thương?"]],
+      ["Mình là kiểu bạn nào",[
+        "Mình muốn trở thành kiểu bạn nào?",
+        "Ai có thể gọi cho mình lúc 2 giờ sáng?",
+        "Mình muốn ai ở cạnh trong ngày thường, chứ không chỉ lúc ăn mừng?",
+        "Tình bạn nào hiện tại đang một chiều?"]],
+      ["Những người mình muốn gặp",[
+        "Kiểu người nào tiếp năng lượng cho mình?",
+        "Mình muốn gặp thêm kiểu người nào trong đời?",
+        "Một người bạn tự nhiên nhắn 'cuối tuần này đi đâu đó đi' — mình muốn có người như thế không?"]]
+     ]},
+    {id:"people",icon:"👥",name:"Những người quanh mình",short:"Người quanh",
+     likeLabel:"100 điều mình quý ở người khác",sections:[
+      ["Mình muốn cảm thấy gì khi ở cạnh người khác",[
+        "Mình muốn thấy an toàn theo nghĩa nào?",
+        "Mình muốn được kích thích về mặt trí tuệ ở mức nào?",
+        "Mình muốn được chấp nhận, được tôn trọng, được thách thức — cái nào quan trọng nhất?",
+        "Với ai thì mình thấy tự do là chính mình?"]],
+      ["Ai được bước vào",[
+        "Ai là những người mình muốn giữ lại trong đời? Vì sao là họ?",
+        "Kiểu người nào mình quyết định không để bước vào thế giới của mình nữa?",
+        "Ai đang có quyền tiếp cận mình mà lẽ ra không nên?",
+        "Mình muốn có một cộng đồng như thế nào quanh mình?"]]
+     ]},
+    {id:"travel",icon:"✈️",name:"Du lịch & những vùng đất",short:"Du lịch",
+     likeLabel:"100 nơi & trải nghiệm mình sẽ đến",sections:[
+      ["Vì sao mình muốn đi",[
+        "Nơi nào mình muốn đến — và vì sao lại là nơi đó?",
+        "Mình tưởng tượng mình là phiên bản nào của chính mình khi ở đó?",
+        "Ngoài đồ vật, mình mang gì về từ mỗi chuyến đi?",
+        "Chuyến đi nào mình muốn đi một mình?"]],
+      ["Dựng một cảnh",[
+        "Nhắm mắt lại. 7 giờ 12 phút sáng ngày thứ hai của chuyến đi — mình đang ở đâu?",
+        "Mình nghe thấy gì?",
+        "Mình đang mặc gì, trên tay cầm gì?",
+        "Mình có một mình không?",
+        "Hôm qua đã xảy ra chuyện gì?",
+        "Hôm nay mình đang mong đợi điều gì?"]],
+      ["Cảm giác mình muốn có",[
+        "Mình muốn chuyến đi cho mình cảm giác gì: kinh ngạc, tự do, vô danh, tò mò, bình yên?",
+        "Kiểu chuyến đi nào hợp mình — chậm rãi hay dày đặc?",
+        "Nơi nào mình muốn quay lại nhiều lần trong đời?",
+        "Mình muốn sống thử ở thành phố nào trong vài tháng?"]]
+     ]},
+    {id:"experiences",icon:"🎇",name:"Trải nghiệm mình muốn có trước khi chết",short:"Trải nghiệm",
+     likeLabel:"100 trải nghiệm mình muốn có",sections:[
+      ["Những điều nhỏ",[
+        "Trải nghiệm nhỏ nào mình có thể có ngay tháng này?",
+        "Điều gì mình muốn thử trong năm nay?"]],
+      ["Một lần trong đời",[
+        "Trải nghiệm nào mình nhất định phải có một lần trong đời?",
+        "Điều gì hơi đáng sợ mà mình vẫn muốn làm?",
+        "Trải nghiệm nào mình muốn có một mình?",
+        "Trải nghiệm nào mình muốn có cùng người thương?",
+        "Trải nghiệm nào mình muốn có cùng bạn bè?"]],
+      ["Câu hỏi nền",[
+        "Trải nghiệm nào sẽ khiến mình kể lại suốt đời?",
+        "Điều gì mình muốn cảm thấy ít nhất một lần trước khi chết?"]]
+     ]},
+    {id:"work",icon:"💼",name:"Công việc & sự nghiệp",short:"Công việc",
+     likeLabel:"100 điều mình thích về công việc của mình",sections:[
+      ["Thời gian — thứ quý nhất",[
+        "Mình sẵn sàng bán bao nhiêu giờ đời mình cho công việc?",
+        "Mình muốn công việc kết thúc lúc mấy giờ?",
+        "Một tuần mình muốn làm mấy ngày?",
+        "Công việc được phép chiếm bao nhiêu chỗ trong đầu mình sau khi rời bàn làm việc?",
+        "Mình muốn nghỉ phép bao nhiêu?"]],
+      ["Bản thân công việc",[
+        "Mình thích giải loại vấn đề nào?",
+        "Mình có thích quản lý người không?",
+        "Mình cần sáng tạo, tự chủ, được ghi nhận, ổn định hay thử thách — cái nào nhất?",
+        "Kỹ năng nào mình muốn giỏi đến mức người khác tìm đến mình?",
+        "Nếu không cần tiền, mình vẫn sẽ làm phần nào của công việc này?"]],
+      ["Một ngày làm việc thường",[
+        "Thứ Tư trong cuộc sống làm việc lý tưởng của mình — kể lại cả ngày.",
+        "Không gian làm việc của mình trông thế nào?",
+        "Công việc của mình tạo ra thay đổi gì, cho ai?"]]
+     ]},
+    {id:"money",icon:"🪙",name:"Tiền bạc & tự do",short:"Tiền",
+     likeLabel:"100 điều tiền sẽ mua cho cuộc đời mình",sections:[
+      ["Đủ là bao nhiêu",[
+        "'Giàu' với mình nghĩa là gì, nếu không được dùng con số?",
+        "Con số thu nhập nào khiến mình thấy đủ và xứng đáng?",
+        "Vì sao lại là con số đó?",
+        "Số tiền đó cho phép mình làm được gì?",
+        "Đến mức nào thì mình sẽ chọn thời gian thay vì thêm tiền?"]],
+      ["Tiền dùng để làm gì",[
+        "Mình sẽ tiêu tiền vào gì nếu không ai nhìn thấy?",
+        "Thứ đắt tiền nào mình thật ra chẳng quan tâm?",
+        "Thứ gì đáng trả nhiều tiền hơn?",
+        "Điều gì mình không bao giờ muốn vì thiếu tiền mà không làm được?",
+        "Bao nhiêu tiền thì mua lại được cho mình một ngày trong tuần?"]],
+      ["Cho đi",[
+        "Mình muốn cho đi như thế nào?",
+        "Mình muốn dạy con cháu điều gì về tiền?"]]
+     ]},
+    {id:"home",icon:"🏡",name:"Ngôi nhà của mình",short:"Ngôi nhà",
+     likeLabel:"100 chi tiết trong ngôi nhà của mình",sections:[
+      ["Cảm giác của ngôi nhà",[
+        "Mở cửa bước vào, ngôi nhà cho mình cảm giác gì?",
+        "Yên tĩnh hay rộn ràng?",
+        "Tối giản hay đầy đồ đạc mình yêu?",
+        "Trong nhà có mùi gì? Có âm thanh gì?",
+        "Sáng Chủ nhật ở đó diễn ra thế nào?"]],
+      ["Ai ở trong đó",[
+        "Mình sống một mình, với người thương, hay có thú cưng?",
+        "Có ai hay ghé qua không, và họ làm gì ở đó?",
+        "Thành phố nào, khu nào — vì sao là nơi đó?"]],
+      ["Từng góc",[
+        "Góc nào là của riêng mình?",
+        "Cửa sổ phòng mình nhìn ra cái gì?",
+        "Căn bếp trông thế nào?",
+        "Có cây, có tranh, có sách ở đâu?"]]
+     ]},
+    {id:"ordinary",icon:"📅",name:"Một ngày rất bình thường",short:"Ngày thường",
+     likeLabel:"100 khoảnh khắc đời thường mình yêu",sections:[
+      ["Nhịp một ngày",[
+        "Mình thức dậy lúc mấy giờ? Có vội không?",
+        "Buổi sáng của mình diễn ra thế nào?",
+        "Bao nhiêu thời gian trong ngày là của riêng mình?",
+        "Khi nào mình vận động cơ thể?",
+        "Buổi tối có cảm giác gì?",
+        "Trước khi ngủ, ý nghĩ cuối cùng của mình là gì?"]],
+      ["Những ngày cụ thể",[
+        "Thứ Hai lý tưởng của mình?",
+        "Tối thứ Sáu lý tưởng của mình?",
+        "Thứ Bảy lý tưởng của mình?",
+        "Sáng Chủ nhật lý tưởng của mình?"]],
+      ["Điều giữ mình lại",[
+        "Phần nào của cuộc sống này làm mình háo hức thức dậy?",
+        "Trong tuần có bao nhiêu chỗ cho sự bất chợt?",
+        "Điều nhỏ nào lặp lại mỗi ngày khiến mình thấy dễ chịu?"]]
+     ]},
+    {id:"body",icon:"🧘",name:"Cơ thể & năng lượng",short:"Cơ thể",
+     likeLabel:"100 điều mình biết ơn cơ thể mình",sections:[
+      ["Mình muốn cảm thấy gì trong cơ thể",[
+        "Mình muốn thấy khỏe, có sức, được nghỉ ngơi, dễ chịu — cái nào nhất?",
+        "Một cơ thể khỏe mạnh, với mình, cảm giác như thế nào?",
+        "Mình muốn ngủ dậy với cảm giác gì?"]],
+      ["Chăm sóc không trừng phạt",[
+        "Chăm sóc bản thân mà không mang tính trừng phạt thì trông như thế nào?",
+        "Mình thích vận động theo cách nào — cái gì làm mình vui chứ không phải phải cố?",
+        "Mình đối xử với cơ thể mình bằng giọng điệu nào?",
+        "Mình muốn ăn mặc thế nào, mang dáng vẻ thế nào?"]]
+     ]},
+    {id:"create",icon:"🎨",name:"Sáng tạo & tò mò",short:"Sáng tạo",
+     likeLabel:"100 điều làm mình tò mò",sections:[
+      ["Điều mình muốn học & làm",[
+        "Mình muốn học gì?",
+        "Mình muốn tạo ra cái gì trong đời này?",
+        "Kỹ năng nào mình muốn có chỉ vì thấy nó đẹp?"]],
+      ["Sự tò mò",[
+        "Mình đang tò mò về điều gì?",
+        "Câu hỏi nào mình không ngừng nghĩ tới?",
+        "Hồi bé mình mê cái gì trước khi bắt đầu quan tâm mình có giỏi nó không?"]]
+     ]}
   ];
+  // các nút "đào sâu" xuất hiện sau mỗi câu trả lời
+  const DEEPER=[
+    {k:"why",label:"Vì sao?",q:"Vì sao mình muốn điều này?"},
+    {k:"feel",label:"Tả cảm giác",q:"Khi điều này là thật, trong người mình thế nào?"},
+    {k:"scene",label:"Dựng một cảnh",q:"Dựng một cảnh cụ thể: mấy giờ, ở đâu, có ai, mình đang làm gì?"},
+    {k:"mean",label:"Nói gì về mình?",q:"Điều này nói lên điều gì về con người mình?"},
+    {k:"mine",label:"Có thật là của mình?",q:"Đây thật sự là điều mình muốn, hay là điều mình học được cách muốn?"},
+    {k:"opp",label:"Nếu ngược lại?",q:"Nếu điều ngược lại xảy ra thì sao — mình mất gì?"},
+    {k:"fear",label:"Mình sợ gì?",q:"Điều gì làm mình sợ khi nghĩ đến chuyện này?"},
+    {k:"how",label:"Làm sao thành thật?",q:"Điều gì cần có để chuyện này thành có thể?"}
+  ];
+  const deeperMeta=k=>DEEPER.find(x=>x.k===k);
+  const STAGES=[
+    {k:"want",icon:"🌱",label:"Mình muốn",hint:"Điều mình mong có"},
+    {k:"building",icon:"🌿",label:"Đang xây",hint:"Đang đưa vào cuộc sống"},
+    {k:"lived",icon:"✨",label:"Đã sống",hint:"Mình đã trải nghiệm rồi"}
+  ];
+  const stageMeta=k=>STAGES.find(x=>x.k===k);
+  const LIVED_Q=[
+    "Nó có giống như mình từng tưởng tượng không?",
+    "Điều gì làm mình bất ngờ?",
+    "Mình học được gì về chính mình?",
+    "Mình có muốn thêm nhiều điều như thế này trong thế giới của mình không?"
+  ];
+  const CORE_Q=["Mình muốn gì?","Vì sao mình muốn nó?","Mình muốn nó có cảm giác thế nào?","Điều này dạy mình gì về bản thân?"];
+
   const LIKE_PROMPTS=["Một điều nhỏ hôm nay khiến mình thấy ấm.","Một điều mình biết ơn nhưng chưa từng viết ra.",
     "Một chi tiết mình yêu mà ít người để ý.","Một điều khiến mình mỉm cười khi nghĩ tới."];
   const DEFAULT_LAWS=[
@@ -659,19 +987,28 @@ if(!window.storage){
   function seed(){
     return {createdAt:todayKey(),
       realms:REALMS.map(r=>({id:r.id,icon:r.icon,name:r.name,short:r.short,custom:false,extraQ:[]})),
-      entries:[], letters:[], laws:DEFAULT_LAWS.slice()};
+      entries:[], letters:[], laws:DEFAULT_LAWS.slice(), vision:{}};
   }
   const meta=rid=>REALMS.find(x=>x.id===rid)||{};
-  function baseQuestions(rid){return meta(rid).questions||[];}
+  function baseQuestions(rid){
+    const m=meta(rid);
+    if(m.sections){const o=[];m.sections.forEach(sec=>sec[1].forEach(q=>o.push(q)));return o;}
+    return m.questions||[];
+  }
+  function sectionsOf(rid){
+    const m=meta(rid);
+    if(m.sections)return m.sections;
+    return [["Câu hỏi",m.questions||[]]];
+  }
   function allQuestions(rid){
     const r=state.realms.find(x=>x.id===rid);
     return baseQuestions(rid).concat((r&&r.extraQ)||[]);
   }
   function answeredSet(rid){
-    return new Set(state.entries.filter(e=>e.realmId===rid&&e.question).map(e=>e.question));
+    return new Set(state.entries.filter(e=>e.realmId===rid&&!e.parentId&&e.question).map(e=>e.question));
   }
   function openQuestions(rid){const d=answeredSet(rid);return allQuestions(rid).filter(q=>!d.has(q));}
-  function entriesOf(rid,kind){return state.entries.filter(e=>e.realmId===rid&&(!kind||e.kind===kind));}
+  function entriesOf(rid,kind){return state.entries.filter(e=>e.realmId===rid&&!e.parentId&&(!kind||e.kind===kind));}
   function likeLabel(rid){
     const m=meta(rid);
     if(m.likeLabel)return m.likeLabel;
@@ -685,7 +1022,9 @@ if(!window.storage){
     const likes=entriesOf(rid,"like").length;
     const qPart=tq?aq/tq:(entriesOf(rid,"answer").length?1:0);
     const lPart=Math.min(1,likes/LIKE_TARGET);
-    return Math.max(0,Math.min(1,qPart*0.65+lPart*0.35));
+    const deepN=state.entries.filter(e=>e.realmId===rid&&e.parentId).length;
+    const dPart=Math.min(1,deepN/24);
+    return Math.max(0,Math.min(1,qPart*0.5+lPart*0.25+dPart*0.25));
   }
   function worldPct(){
     if(!state.realms.length)return 0;
@@ -694,7 +1033,7 @@ if(!window.storage){
 
   let state=seed();
   let curRealm=null, curQ="", curQRealm="", promptPool=[], mode="answer", curLoveRealm=null;
-  const eDraft={photos:[]}, lDraft={photos:[]}, lvDraft={photos:[]};
+  const eDraft={photos:[],stage:"want"}, lDraft={photos:[]}, lvDraft={photos:[]};
   let repaintLovePhotos=null;
 
   async function load(){
@@ -823,7 +1162,7 @@ if(!window.storage){
     $("#m-likes").textContent=state.entries.filter(e=>e.kind==="like").length;
     const words=state.entries.reduce((n,e)=>n+((e.text||"")+" "+(e.feel||"")).trim().split(/\s+/).filter(Boolean).length,0)
       +state.letters.reduce((n,l)=>n+((l.body||"").trim().split(/\s+/).filter(Boolean).length),0);
-    $("#m-words").textContent=words>=1000?(words/1000).toFixed(1).replace(".0","")+"k":words;
+    $("#m-deep").textContent=state.entries.filter(e=>e.parentId).length;
     $("#m-pct").textContent=worldPct()+"%";
     $("#m-letters").textContent=state.letters.length;
   }
@@ -1178,15 +1517,35 @@ if(!window.storage){
   $("#realm-back").addEventListener("click",()=>{
     curRealm=null;$("#realm-detail").classList.add("hidden");$("#map-view").classList.remove("hidden");renderMap();
   });
+  function childrenOf(pid){return state.entries.filter(x=>x.parentId===pid);}
   function entryNode(e,idx){
     const el=document.createElement("div");el.className="entry";el.dataset.eid=e.id;el.dataset.kind=e.kind;
+    const st=stageMeta(e.stage);
+    const kids=childrenOf(e.id);
+    const chain=kids.map(c=>{
+      const dm=deeperMeta(c.deep)||{};
+      return `<div class="chain-item">
+        <div class="ci-q">${escHtml(dm.q||c.question||"Đào sâu")}
+          <button class="ci-del" data-act="delkid" data-eid="${c.id}" title="Xóa">✕</button></div>
+        <p class="ci-t">${escHtml(c.text)}</p></div>`;
+    }).join("");
     el.innerHTML=`${e.kind==="like"?`<div class="e-n">#${idx}</div>`:(e.question?`<div class="e-q">${escHtml(e.question)}</div>`:"")}
       <p class="e-text">${escHtml(e.text)}</p>
-      <div class="e-meta"><span>${fmtShort(e.date)}</span>${e.feel?"<span>💗 có cảm giác</span>":""}${e.photoCount?"<span>📷 "+e.photoCount+"</span>":""}</div>
+      <div class="e-meta">
+        ${st?`<span class="stage-pill ${e.stage}">${st.icon} ${st.label}</span>`:""}
+        <span>${fmtShort(e.date)}</span>${e.feel?"<span>💗 có cảm giác</span>":""}${e.photoCount?"<span>📷 "+e.photoCount+"</span>":""}
+        ${kids.length?"<span>🌀 "+kids.length+" tầng sâu</span>":""}
+      </div>
       <div class="e-body">
         ${e.feel?`<div class="e-feel"><b>${e.kind==="like"?"Câu chuyện / cảm giác":"Cảm giác khi điều này là thật"}</b>${escHtml(e.feel)}</div>`:""}
+        ${chain?`<div class="chain">${chain}</div>`:""}
         <div class="gallery" data-gal="${e.id}"></div>
+        ${e.kind==="answer"?`<div class="deep-row">
+          <div class="dlabel">Đào sâu thêm một tầng</div>
+          ${DEEPER.map(d=>`<button class="deep-btn${kids.some(k=>k.deep===d.k)?" has":""}" data-act="deep" data-eid="${e.id}" data-deep="${d.k}">${d.label}</button>`).join("")}
+        </div>`:""}
         <div class="e-tools">
+          ${e.kind==="answer"?`<button class="ghost-btn" data-act="stage" data-eid="${e.id}">${st?st.icon:"🌱"} Đổi trạng thái</button>`:""}
           <button class="ghost-btn" data-act="edit" data-eid="${e.id}">✍️ Sửa</button>
           <button class="ghost-btn" data-act="feel" data-eid="${e.id}">💗 Sửa cảm giác</button>
           <button class="ghost-btn" data-act="photo" data-eid="${e.id}">📷 Thêm ảnh</button>
@@ -1207,7 +1566,8 @@ if(!window.storage){
         background:conic-gradient(var(--gold) ${p}%,#ece0d6 0)">
         <span style="width:46px;height:46px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-size:1.35rem">${escHtml(r.icon)}</span></div>
       <div><h3 style="margin:0">${escHtml(r.name)}</h3>
-      <p class="sub" style="margin:2px 0 0">${p}% đã vẽ · ${ans.length} câu trả lời${tq?" / "+tq+" câu":""} · ${likes.length} điều mình thích</p></div></div>
+      <p class="sub" style="margin:2px 0 0">${p}% đã vẽ · ${ans.length} câu trả lời${tq?" / "+tq+" câu":""} · ${likes.length} điều mình thích</p>
+      <p class="sub" style="margin:4px 0 0">${STAGES.map(sg=>sg.icon+" "+ans.filter(x=>(x.stage||"want")===sg.k).length+" "+sg.label.toLowerCase()).join(" · ")}</p></div></div>
       <div class="row-actions">
         <button class="ghost-btn" id="rd-like">💛 Thêm một điều mình thích</button>
         <button class="ghost-btn" id="rd-addq">＋ Thêm câu hỏi</button>
@@ -1233,12 +1593,33 @@ if(!window.storage){
 
     const ol=$("#oq-list");ol.innerHTML="";
     $("#oq-count").textContent=oq.length?oq.length+" câu":"";
-    if(!oq.length)ol.innerHTML='<p class="empty">Mình đã trả lời hết câu hỏi ở vùng đất này rồi ✨</p>';
-    oq.forEach(q=>{
-      const d=document.createElement("div");d.className="oq";d.dataset.q=q;
-      d.innerHTML=`<span class="oq-i">◇</span><p></p>`;
-      d.querySelector("p").textContent=q;ol.appendChild(d);
-    });
+    if(!oq.length){ol.innerHTML='<p class="empty">Mình đã trả lời hết câu hỏi ở vùng đất này rồi ✨</p>';}
+    else{
+      const done=answeredSet(curRealm);
+      sectionsOf(curRealm).forEach(sec=>{
+        const left=sec[1].filter(q=>!done.has(q));
+        if(!left.length)return;
+        const h=document.createElement("div");h.className="sec-head";
+        h.innerHTML=`${escHtml(sec[0])} · ${left.length}/${sec[1].length} còn lại <span></span>`;
+        ol.appendChild(h);
+        left.forEach(q=>{
+          const d=document.createElement("div");d.className="oq";d.dataset.q=q;
+          d.innerHTML=`<span class="oq-i">◇</span><p></p>`;
+          d.querySelector("p").textContent=q;ol.appendChild(d);
+        });
+      });
+      const extra=(state.realms.find(x=>x.id===curRealm)||{}).extraQ||[];
+      const leftX=extra.filter(q=>!done.has(q));
+      if(leftX.length){
+        const h=document.createElement("div");h.className="sec-head";
+        h.innerHTML=`Câu hỏi mình tự đặt <span></span>`;ol.appendChild(h);
+        leftX.forEach(q=>{
+          const d=document.createElement("div");d.className="oq";d.dataset.q=q;
+          d.innerHTML=`<span class="oq-i">◇</span><p></p>`;
+          d.querySelector("p").textContent=q;ol.appendChild(d);
+        });
+      }
+    }
   }
   async function entryToolClick(e){
     const tool=e.target.closest("[data-act]");
@@ -1246,9 +1627,16 @@ if(!window.storage){
       e.stopPropagation();
       const en=state.entries.find(x=>x.id===tool.dataset.eid);if(!en)return;
       const act=tool.dataset.act;
-      if(act==="del"){
-        if(!confirm("Xóa điều này?"))return;
+      if(act==="deep"){openDeep(en.id,tool.dataset.deep);return;}
+      if(act==="delkid"){
+        if(!confirm("Xóa tầng này?"))return;
         state.entries=state.entries.filter(x=>x.id!==en.id);
+        renderRealm();meters();scheduleSave();return;
+      }
+      if(act==="stage"){cycleStage(en);return;}
+      if(act==="del"){
+        if(!confirm("Xóa điều này?"+(childrenOf(en.id).length?" Các tầng đào sâu bên trong cũng sẽ mất.":"")))return;
+        state.entries=state.entries.filter(x=>x.id!==en.id&&x.parentId!==en.id);
         try{await window.storage.delete("lv-photos:"+en.id);}catch(err){}
         renderRealm();meters();scheduleSave();
       }else if(act==="edit"){
@@ -1311,10 +1699,16 @@ if(!window.storage){
       $("#e-text").placeholder=LIKE_PROMPTS[Math.floor(Math.random()*LIKE_PROMPTS.length)];
       $("#e-feel").previousElementSibling;
       $("#e-save").textContent="Thêm vào danh sách";
+      $("#stage-label").classList.add("hidden");$("#e-stages").classList.add("hidden");
+      $$(".core-f").forEach(x=>x.classList.add("hidden"));
+      $("#e-why").classList.add("hidden");$("#e-learn").classList.add("hidden");
     }else{
       $("#e-text-label").textContent="Câu trả lời của mình";
       $("#e-text").placeholder="Viết thoải mái, càng cụ thể càng tốt. Đừng viết cái mình 'nên' muốn — viết cái mình thật sự muốn.";
       $("#e-save").textContent="Đặt xuống thế giới của mình";
+      $("#stage-label").classList.remove("hidden");$("#e-stages").classList.remove("hidden");
+      $$(".core-f").forEach(x=>x.classList.remove("hidden"));
+      $("#e-why").classList.remove("hidden");$("#e-learn").classList.remove("hidden");
       setPhotoLimit(5);
     }
   }
@@ -1355,13 +1749,25 @@ if(!window.storage){
     list.innerHTML="";
     const qs=allQuestions(rid);
     if(!qs.length){list.innerHTML='<p class="empty">Vùng đất này chưa có câu hỏi nào — dùng "Tự đặt câu hỏi" nhé.</p>';return;}
-    qs.forEach(q=>{
+    const mkBtn=q=>{
       const b=document.createElement("button");b.type="button";
       b.textContent=(done.has(q)?"✓ ":"")+q;
       if(done.has(q))b.style.opacity=".55";
       b.addEventListener("click",()=>{setMode("answer");setQuestion(rid,q);$("#q-modal").hidden=true;$("#e-text").focus();});
-      list.appendChild(b);
+      return b;
+    };
+    sectionsOf(rid).forEach(sec=>{
+      if(!sec[1].length)return;
+      const h=document.createElement("div");h.className="sec-head";
+      h.innerHTML=`${escHtml(sec[0])} <span></span>`;list.appendChild(h);
+      sec[1].forEach(q=>list.appendChild(mkBtn(q)));
     });
+    const extra=(state.realms.find(x=>x.id===rid)||{}).extraQ||[];
+    if(extra.length){
+      const h=document.createElement("div");h.className="sec-head";
+      h.innerHTML=`Câu hỏi mình tự đặt <span></span>`;list.appendChild(h);
+      extra.forEach(q=>list.appendChild(mkBtn(q)));
+    }
   }
   function realmOptions(){
     const html=state.realms.map(r=>`<option value="${r.id}">${escHtml(r.icon+" "+r.name)}</option>`).join("");
@@ -1377,6 +1783,11 @@ if(!window.storage){
     if(mode==="like")setMode("like");
     else if(curQRealm!==rid){const oq=openQuestions(rid);setQuestion(rid,oq.length?oq[0]:"");}
   });
+  $("#e-stages").addEventListener("click",e=>{
+    const b=e.target.closest(".stagebtn");if(!b)return;
+    eDraft.stage=b.dataset.stage;
+    $$("#e-stages .stagebtn").forEach(x=>x.classList.toggle("on",x===b));
+  });
   function refreshBtn(){$("#e-save").disabled=!$("#e-text").value.trim();}
   $("#e-text").addEventListener("input",refreshBtn);
 
@@ -1386,11 +1797,19 @@ if(!window.storage){
     const id=uid(),rid=$("#e-realm").value;
     state.entries.push({id,realmId:rid,kind:mode,
       question:(mode==="answer"&&curQRealm===rid)?curQ:"",
+      stage:mode==="answer"?eDraft.stage:"",
       text,feel:$("#e-feel").value.trim(),date:todayKey(),photoCount:eDraft.photos.length});
     if(eDraft.photos.length)await setPhotos("lv-photos:"+id,eDraft.photos);
+    if(mode==="answer"){
+      const why=$("#e-why").value.trim(), learn=$("#e-learn").value.trim();
+      if(why)state.entries.push({id:uid(),realmId:rid,kind:"answer",parentId:id,deep:"why",
+        question:(deeperMeta("why")||{}).q||"",text:why,feel:"",stage:"",date:todayKey(),photoCount:0});
+      if(learn)state.entries.push({id:uid(),realmId:rid,kind:"answer",parentId:id,deep:"mean",
+        question:(deeperMeta("mean")||{}).q||"",text:learn,feel:"",stage:"",date:todayKey(),photoCount:0});
+    }
     const r=state.realms.find(x=>x.id===rid);
-    $("#e-text").value="";$("#e-feel").value="";
-    $("#e-text").style.height="auto";$("#e-feel").style.height="auto";
+    $("#e-text").value="";$("#e-feel").value="";$("#e-why").value="";$("#e-learn").value="";
+    ["#e-text","#e-feel","#e-why","#e-learn"].forEach(k=>{$(k).style.height="auto";});
     eDraft.photos=[];repaintEntryPhotos&&repaintEntryPhotos();refreshBtn();
     if(mode==="answer"){buildPool();nextQuestion();
       flag("🧱 "+(r?r.icon+" "+r.short:"Thế giới")+" vừa sáng lên thêm một chút");
@@ -1401,6 +1820,66 @@ if(!window.storage){
     }
     renderMap();renderRealm();meters();scheduleSave();
   });
+
+  // ---------- đào sâu & trạng thái ----------
+  let deepFor=null, deepKind=null;
+  function openDeep(eid,k){
+    const en=state.entries.find(x=>x.id===eid);const dm=deeperMeta(k);
+    if(!en||!dm)return;
+    deepFor=eid;deepKind=k;
+    const old=state.entries.find(x=>x.parentId===eid&&x.deep===k);
+    $("#dm-title").textContent="🌀 "+dm.label;
+    $("#dm-origin").textContent="Từ: "+(en.text.length>90?en.text.slice(0,90)+"…":en.text);
+    $("#dm-q").textContent=dm.q;
+    $("#dm-text").value=old?old.text:"";
+    $("#dm-text").style.height="auto";
+    $("#dm-save").disabled=!(old&&old.text);
+    $("#deep-modal").hidden=false;
+    setTimeout(()=>$("#dm-text").focus(),60);
+  }
+  $("#dm-cancel").addEventListener("click",()=>{$("#deep-modal").hidden=true;});
+  $("#deep-modal").addEventListener("click",e=>{if(e.target.id==="deep-modal")$("#deep-modal").hidden=true;});
+  $("#dm-text").addEventListener("input",()=>{$("#dm-save").disabled=!$("#dm-text").value.trim();});
+  $("#dm-save").addEventListener("click",()=>{
+    const t=$("#dm-text").value.trim();if(!t||!deepFor)return;
+    const parent=state.entries.find(x=>x.id===deepFor);if(!parent)return;
+    const old=state.entries.find(x=>x.parentId===deepFor&&x.deep===deepKind);
+    if(old){old.text=t;}
+    else state.entries.push({id:uid(),realmId:parent.realmId,kind:"answer",parentId:deepFor,deep:deepKind,
+      question:(deeperMeta(deepKind)||{}).q||"",text:t,feel:"",stage:"",date:todayKey(),photoCount:0});
+    $("#deep-modal").hidden=true;
+    renderRealm();renderMap();meters();scheduleSave();
+    flag("🌀 Đã đào thêm một tầng");
+  });
+  function cycleStage(en){
+    const order=["want","building","lived"];
+    const cur=order.indexOf(en.stage||"want");
+    const next=order[(cur+1)%3];
+    en.stage=next;
+    renderRealm();renderMap();meters();scheduleSave();
+    const sm=stageMeta(next);
+    flag(sm.icon+" "+sm.label);
+    if(next==="lived"){
+      setTimeout(()=>{
+        if(confirm("✨ Mình đã sống điều này rồi.\n\nGhi lại vài dòng về nó chứ? Đây là lúc thế giới tưởng tượng gặp thế giới thật."))
+          openLived(en.id);
+      },400);
+    }
+  }
+  function openLived(eid){
+    const en=state.entries.find(x=>x.id===eid);if(!en)return;
+    const answers=[];
+    for(const q of LIVED_Q){
+      const a=prompt(q,"");
+      if(a===null)break;
+      if(a.trim())answers.push(q+"\n→ "+a.trim());
+    }
+    if(!answers.length)return;
+    state.entries.push({id:uid(),realmId:en.realmId,kind:"answer",parentId:eid,deep:"lived",
+      question:"Sau khi đã sống điều này",text:answers.join("\n\n"),feel:"",stage:"",date:todayKey(),photoCount:0});
+    renderRealm();meters();scheduleSave();
+    flag("✨ Đã ghi lại — tưởng tượng gặp thực tế");
+  }
 
   // ================= LOVES (100 điều mình thích) =================
   function lovesOptions(){
@@ -1548,10 +2027,198 @@ if(!window.storage){
     flag("💛 Điều thứ "+n+"/"+LIKE_TARGET+" của "+(r?r.short:"danh sách"));
   });
 
+  // ================= VISION BOARD =================
+  const thisYear=()=>String(new Date().getFullYear());
+  let vYear=thisYear();
+  function visionOf(y){
+    state.vision=state.vision||{};
+    if(!state.vision[y])state.vision[y]={boardCount:0,items:[]};
+    return state.vision[y];
+  }
+  function visionYears(){
+    state.vision=state.vision||{};
+    const ys=new Set(Object.keys(state.vision));
+    ys.add(thisYear());
+    return [...ys].sort().reverse();
+  }
+  function renderYearBar(){
+    const sel=$("#v-year");
+    sel.innerHTML=visionYears().map(y=>`<option value="${y}">Năm ${y}</option>`).join("");
+    if(!visionYears().includes(vYear))vYear=thisYear();
+    sel.value=vYear;
+    $("#v-y1").textContent=vYear;$("#v-y2").textContent=vYear;
+  }
+  $("#v-year").addEventListener("change",()=>{vYear=$("#v-year").value;renderVision();});
+  $("#v-addyear").addEventListener("click",()=>{
+    const y=prompt("Thêm năm nào? (ví dụ 2027)",String(+thisYear()+1));
+    if(!y)return;
+    const yy=String(y).trim();
+    if(!/^\d{4}$/.test(yy)){alert("Nhập đúng 4 chữ số năm nhé.");return;}
+    visionOf(yy);vYear=yy;renderVision();scheduleSave();
+  });
+
+  async function renderBoard(){
+    const v=visionOf(vYear), box=$("#v-board");
+    const key="lv-board:"+vYear;
+    const arr=v.boardCount?await getPhotos(key):[];
+    if(!arr.length){
+      box.innerHTML=`<div class="b-empty">
+        <span class="bi">🖼️</span>
+        <p>Bảng tầm nhìn ${vYear} chưa có ảnh.<br>Dán lên đây tấm bảng của những điều mình muốn năm nay.</p>
+        <button class="btn-gold" id="v-upload">📷 Tải ảnh vision board lên</button></div>`;
+      $("#v-upload").addEventListener("click",()=>pickBoard());
+      $("#v-cap").textContent="";
+      return;
+    }
+    box.innerHTML=arr.map((src,i)=>`<img src="${src}" alt="Vision board ${vYear}" data-lb="${i}">`).join("")+
+      `<div class="b-tools">
+        <button id="v-change">Đổi ảnh</button>
+        <button id="v-remove">Gỡ xuống</button>
+      </div>`;
+    box.querySelectorAll("[data-lb]").forEach(im=>im.addEventListener("click",()=>openLightbox(im.src)));
+    $("#v-change").addEventListener("click",e=>{e.stopPropagation();pickBoard();});
+    $("#v-remove").addEventListener("click",async e=>{
+      e.stopPropagation();
+      if(!confirm("Gỡ bảng tầm nhìn "+vYear+" xuống?"))return;
+      await setPhotos(key,[]);v.boardCount=0;renderVision();scheduleSave();
+    });
+    $("#v-cap").textContent="Đây là thế giới mình đã hình dung cho năm "+vYear+" · chạm vào ảnh để phóng to";
+  }
+  function pickBoard(){
+    const input=document.createElement("input");input.type="file";input.accept="image/*";input.multiple=true;
+    input.addEventListener("change",async e=>{
+      const files=[...e.target.files].slice(0,3);
+      const out=[];
+      for(const f of files){try{out.push(await compressBig(f));}catch(err){}}
+      if(!out.length){alert("Không đọc được ảnh. Thử ảnh khác nhé.");return;}
+      await setPhotos("lv-board:"+vYear,out);
+      visionOf(vYear).boardCount=out.length;
+      renderVision();scheduleSave();
+      flag("🖼️ Bảng tầm nhìn "+vYear+" đã được dán lên");
+    });
+    input.click();
+  }
+  // ảnh vision board giữ nét hơn ảnh thường
+  function compressBig(file){
+    return new Promise((res,rej)=>{
+      const reader=new FileReader();
+      reader.onerror=()=>rej(new Error("read"));
+      reader.onload=()=>{
+        const img=new Image();
+        img.onload=()=>{try{
+          const max=1600;let w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;
+          if(!w||!h)return rej(new Error("decode"));
+          if(w>=h&&w>max){h=Math.round(h*max/w);w=max}else if(h>w&&h>max){w=Math.round(w*max/h);h=max}
+          const c=document.createElement("canvas");c.width=w;c.height=h;
+          c.getContext("2d").drawImage(img,0,0,w,h);
+          res(c.toDataURL("image/jpeg",0.82));
+        }catch(err){rej(err);}};
+        img.onerror=()=>rej(new Error("decode"));
+        img.src=reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  function openLightbox(src){$("#lb-img").src=src;$("#lightbox").hidden=false;}
+  $("#lb-close").addEventListener("click",()=>{$("#lightbox").hidden=true;});
+  $("#lightbox").addEventListener("click",e=>{if(e.target.id==="lightbox")$("#lightbox").hidden=true;});
+
+  async function renderRealItems(){
+    const v=visionOf(vYear), grid=$("#v-grid");
+    $("#v-count").textContent=v.items.length;
+    $("#v-sub").textContent=v.items.length
+      ? "Từng điều một, mình đã kéo nó từ tấm bảng kia ra đời thật."
+      : "Mỗi điều mình thật sự đạt được, kèm ảnh để ghi nhận.";
+    grid.innerHTML="";
+    const sorted=v.items.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+    for(const it of sorted){
+      const r=state.realms.find(x=>x.id===it.realmId);
+      const d=document.createElement("div");d.className="real-card";d.dataset.rid=it.id;
+      d.innerHTML=`${r?`<div class="rc-badge">${escHtml(r.icon+" "+r.short)}</div>`:""}
+        <div class="rc-noimg" data-ph="${it.id}">✨</div>
+        <div class="rc-body">
+          <div class="rc-title">${escHtml(it.name)}</div>
+          <div class="rc-meta">${it.date?fmtShort(it.date):""}${it.photoCount?" · 📷 "+it.photoCount:""}</div>
+          ${it.note?`<div class="rc-note">${escHtml(it.note)}</div>`:""}
+        </div>`;
+      grid.appendChild(d);
+      if(it.photoCount){
+        getPhotos("lv-photos:"+it.id).then(arr=>{
+          if(!arr.length)return;
+          const slot=d.querySelector("[data-ph]");
+          const im=document.createElement("img");im.className="rc-img";im.src=arr[0];im.loading="lazy";im.alt=it.name;
+          slot.replaceWith(im);
+        });
+      }
+    }
+    const add=document.createElement("div");add.className="real-card add";add.id="v-addcard";
+    add.innerHTML=`<div><span>＋</span>Ghi nhận một điều<br>đã thành thật</div>`;
+    grid.appendChild(add);
+  }
+  $("#v-grid").addEventListener("click",e=>{
+    if(e.target.closest("#v-addcard")){openReal(null);return;}
+    const c=e.target.closest(".real-card[data-rid]");
+    if(c)openReal(c.dataset.rid);
+  });
+  $("#v-add").addEventListener("click",()=>openReal(null));
+
+  let realEditing=null;
+  const rmDraft={photos:[]};
+  let repaintRealPhotos=null;
+  function openReal(id){
+    realEditing=id;
+    const v=visionOf(vYear);
+    const it=id?v.items.find(x=>x.id===id):null;
+    $("#rm-realm").innerHTML='<option value="">— Không thuộc vùng nào —</option>'+
+      state.realms.map(r=>`<option value="${r.id}">${escHtml(r.icon+" "+r.name)}</option>`).join("");
+    $("#rm-title").textContent=it?"✨ Sửa điều đã thành thật":"✨ Một điều đã thành thật";
+    $("#rm-name").value=it?it.name:"";
+    $("#rm-date").value=it?(it.date||""):todayKey();
+    $("#rm-realm").value=it?(it.realmId||""):"";
+    $("#rm-note").value=it?(it.note||""):"";
+    $("#rm-del").style.display=it?"":"none";
+    $("#rm-save").disabled=!(it&&it.name);
+    rmDraft.photos=[];
+    if(it&&it.photoCount)getPhotos("lv-photos:"+it.id).then(a=>{rmDraft.photos=a.slice(0,3);repaintRealPhotos&&repaintRealPhotos();});
+    else repaintRealPhotos&&repaintRealPhotos();
+    $("#real-modal").hidden=false;
+    setTimeout(()=>$("#rm-name").focus(),60);
+  }
+  $("#rm-cancel").addEventListener("click",()=>{$("#real-modal").hidden=true;});
+  $("#real-modal").addEventListener("click",e=>{if(e.target.id==="real-modal")$("#real-modal").hidden=true;});
+  $("#rm-name").addEventListener("input",()=>{$("#rm-save").disabled=!$("#rm-name").value.trim();});
+  $("#rm-del").addEventListener("click",async()=>{
+    if(!realEditing)return;
+    if(!confirm("Xóa điều này khỏi danh sách đã thành thật?"))return;
+    const v=visionOf(vYear);
+    v.items=v.items.filter(x=>x.id!==realEditing);
+    try{await window.storage.delete("lv-photos:"+realEditing);}catch(e){}
+    $("#real-modal").hidden=true;realEditing=null;
+    renderVision();meters();scheduleSave();
+  });
+  $("#rm-save").addEventListener("click",async()=>{
+    const name=$("#rm-name").value.trim();if(!name)return;
+    const v=visionOf(vYear);
+    let d=$("#rm-date").value.trim();
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(d))d=todayKey();
+    const it=realEditing?v.items.find(x=>x.id===realEditing):null;
+    const id=it?it.id:uid();
+    const rec={id,name,date:d,realmId:$("#rm-realm").value,note:$("#rm-note").value.trim(),
+      photoCount:rmDraft.photos.length};
+    if(it)Object.assign(it,rec); else v.items.push(rec);
+    await setPhotos("lv-photos:"+id,rmDraft.photos);
+    $("#real-modal").hidden=true;
+    const wasNew=!it;realEditing=null;
+    renderVision();meters();scheduleSave();
+    if(wasNew)flag("✨ Điều thứ "+v.items.length+" của năm "+vYear+" đã thành thật");
+  });
+
+  function renderVision(){renderYearBar();renderBoard();renderRealItems();}
+
   // ================= WANDER =================
   function renderWander(){
     const rid=$("#wander-realm").value;
-    const pool=state.entries.filter(e=>rid==="all"||e.realmId===rid);
+    const pool=state.entries.filter(e=>!e.parentId&&(rid==="all"||e.realmId===rid));
     const box=$("#wander-cards");box.innerHTML="";
     if(!pool.length){box.innerHTML='<p class="empty">Vùng này chưa có gì. Sang tab Viết hôm nay để bắt đầu 🧱</p>';return;}
     const picked=[],copy=pool.slice();
@@ -1563,6 +2230,7 @@ if(!window.storage){
         ${e.question?`<p class="w-q">${escHtml(e.question)}</p>`:""}
         <p class="w-text">${escHtml(e.text)}</p>
         ${e.feel?`<p class="w-feel">${escHtml(e.feel)}</p>`:""}
+        ${childrenOf(e.id).map(c=>`<p class="w-feel"><b style="color:#e8c47f">${escHtml((deeperMeta(c.deep)||{}).label||"Sâu hơn")}:</b> ${escHtml(c.text)}</p>`).join("")}
         <div class="gallery" data-gal="${e.id}"></div>`;
       box.appendChild(el);
       if(e.photoCount)paintGallery(el.querySelector("[data-gal]"),"lv-photos:"+e.id);
@@ -1626,6 +2294,7 @@ if(!window.storage){
     if(t.dataset.tab==="wander")renderWander();
     if(t.dataset.tab==="map"&&!curRealm)renderMap();
     if(t.dataset.tab==="loves"&&!curLoveRealm)renderLoves();
+    if(t.dataset.tab==="vision")renderVision();
   }));
 
   // ================= BACKUP =================
@@ -1635,6 +2304,11 @@ if(!window.storage){
       b.photos={};
       for(const x of state.entries){if(x.photoCount){const a=await getPhotos("lv-photos:"+x.id);if(a.length)b.photos["lv-photos:"+x.id]=a;}}
       for(const l of state.letters){if(l.photoCount){const a=await getPhotos("lv-letter:"+l.id);if(a.length)b.photos["lv-letter:"+l.id]=a;}}
+      for(const y of Object.keys(state.vision||{})){
+        const v=state.vision[y];
+        if(v.boardCount){const a=await getPhotos("lv-board:"+y);if(a.length)b.photos["lv-board:"+y]=a;}
+        for(const it of (v.items||[])){if(it.photoCount){const a=await getPhotos("lv-photos:"+it.id);if(a.length)b.photos["lv-photos:"+it.id]=a;}}
+      }
     }
     return JSON.stringify(b);
   }
@@ -1652,7 +2326,7 @@ if(!window.storage){
   $("#wipe").addEventListener("click",async()=>{
     if(!confirm("Xóa toàn bộ thế giới đã dựng? Không thể hoàn tác."))return;
     try{const r=await window.storage.list();
-      if(r&&r.keys)for(const k of r.keys){if(/^lv-(photos|letter):/.test(k)){try{await window.storage.delete(k);}catch(e){}}}
+      if(r&&r.keys)for(const k of r.keys){if(/^lv-(photos|letter|board):/.test(k)){try{await window.storage.delete(k);}catch(e){}}}
     }catch(e){}
     state=seed();
     try{await window.storage.set(KEY,JSON.stringify(state));}catch(e){}
@@ -1660,13 +2334,14 @@ if(!window.storage){
     buildPool();nextQuestion();renderAll();
   });
 
-  function renderAll(){meters();realmOptions();lovesOptions();renderLaws();renderMap();renderLetters();renderLoves();if(curRealm)renderRealm();if(curLoveRealm)renderLoveDetail();}
+  function renderAll(){meters();realmOptions();lovesOptions();renderLaws();renderMap();renderLetters();renderLoves();renderVision();if(curRealm)renderRealm();if(curLoveRealm)renderLoveDetail();}
 
   (async()=>{
     await load();
     repaintEntryPhotos=mountDraftPhotos($("#e-photos"),eDraft,5,"Thêm ảnh (tối đa 5)");
     repaintLetterPhotos=mountDraftPhotos($("#l-photos"),lDraft,5,"Thêm ảnh cho trang này (tối đa 5)");
     repaintLovePhotos=mountDraftPhotos($("#lvm-photos"),lvDraft,3,"Thêm ảnh (tối đa 3)");
+    repaintRealPhotos=mountDraftPhotos($("#rm-photos"),rmDraft,3,"Thêm ảnh làm bằng chứng (tối đa 3)");
     realmOptions();buildPool();nextQuestion();setMode("answer");renderAll();
     if(state.importedCount&&!state.importShown){
       const n=state.importedCount;state.importShown=true;scheduleSave();
